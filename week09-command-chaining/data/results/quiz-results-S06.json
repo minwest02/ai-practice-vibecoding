@@ -1,0 +1,195 @@
+{
+  "sample": true,
+  "note": "선생님 모드 시연용 가상 데이터",
+  "player": {
+    "name": "바다",
+    "studentId": "S06"
+  },
+  "games": [
+    {
+      "id": "S06-1",
+      "date": "2026-11-06T10:10:00.000Z",
+      "name": "바다",
+      "studentId": "S06",
+      "mode": "normal",
+      "score": 135,
+      "correct": 7,
+      "total": 12,
+      "bestStreak": 3,
+      "hints": 0,
+      "perCategory": {
+        "한국사": {
+          "correct": 2,
+          "total": 3
+        },
+        "과학": {
+          "correct": 1,
+          "total": 3
+        },
+        "지리": {
+          "correct": 1,
+          "total": 3
+        },
+        "예술과 문화": {
+          "correct": 3,
+          "total": 3
+        }
+      },
+      "wrongIds": [
+        2,
+        11,
+        18,
+        22,
+        43
+      ]
+    },
+    {
+      "id": "S06-2",
+      "date": "2026-11-07T10:17:00.000Z",
+      "name": "바다",
+      "studentId": "S06",
+      "mode": "normal",
+      "score": 160,
+      "correct": 9,
+      "total": 12,
+      "bestStreak": 4,
+      "hints": 0,
+      "perCategory": {
+        "한국사": {
+          "correct": 2,
+          "total": 3
+        },
+        "과학": {
+          "correct": 2,
+          "total": 3
+        },
+        "지리": {
+          "correct": 2,
+          "total": 3
+        },
+        "예술과 문화": {
+          "correct": 3,
+          "total": 3
+        }
+      },
+      "wrongIds": [
+        42,
+        12,
+        21
+      ]
+    },
+    {
+      "id": "S06-3",
+      "date": "2026-11-08T10:24:00.000Z",
+      "name": "바다",
+      "studentId": "S06",
+      "mode": "normal",
+      "score": 135,
+      "correct": 7,
+      "total": 12,
+      "bestStreak": 3,
+      "hints": 0,
+      "perCategory": {
+        "한국사": {
+          "correct": 2,
+          "total": 3
+        },
+        "과학": {
+          "correct": 2,
+          "total": 3
+        },
+        "지리": {
+          "correct": 2,
+          "total": 3
+        },
+        "예술과 문화": {
+          "correct": 1,
+          "total": 3
+        }
+      },
+      "wrongIds": [
+        1,
+        13,
+        22,
+        32,
+        37
+      ]
+    },
+    {
+      "id": "S06-4",
+      "date": "2026-11-09T10:31:00.000Z",
+      "name": "바다",
+      "studentId": "S06",
+      "mode": "normal",
+      "score": 105,
+      "correct": 6,
+      "total": 12,
+      "bestStreak": 3,
+      "hints": 0,
+      "perCategory": {
+        "한국사": {
+          "correct": 1,
+          "total": 3
+        },
+        "과학": {
+          "correct": 0,
+          "total": 3
+        },
+        "지리": {
+          "correct": 3,
+          "total": 3
+        },
+        "예술과 문화": {
+          "correct": 2,
+          "total": 3
+        }
+      },
+      "wrongIds": [
+        7,
+        6,
+        11,
+        13,
+        17,
+        34
+      ]
+    },
+    {
+      "id": "S06-5",
+      "date": "2026-11-10T10:38:00.000Z",
+      "name": "바다",
+      "studentId": "S06",
+      "mode": "normal",
+      "score": 110,
+      "correct": 6,
+      "total": 12,
+      "bestStreak": 2,
+      "hints": 0,
+      "perCategory": {
+        "한국사": {
+          "correct": 2,
+          "total": 3
+        },
+        "과학": {
+          "correct": 0,
+          "total": 3
+        },
+        "지리": {
+          "correct": 2,
+          "total": 3
+        },
+        "예술과 문화": {
+          "correct": 2,
+          "total": 3
+        }
+      },
+      "wrongIds": [
+        2,
+        12,
+        13,
+        11,
+        43,
+        34
+      ]
+    }
+  ]
+}

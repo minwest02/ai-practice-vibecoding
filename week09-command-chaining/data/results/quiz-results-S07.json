@@ -1,0 +1,203 @@
+{
+  "sample": true,
+  "note": "선생님 모드 시연용 가상 데이터",
+  "player": {
+    "name": "사랑",
+    "studentId": "S07"
+  },
+  "games": [
+    {
+      "id": "S07-1",
+      "date": "2026-11-07T10:10:00.000Z",
+      "name": "사랑",
+      "studentId": "S07",
+      "mode": "normal",
+      "score": 70,
+      "correct": 5,
+      "total": 12,
+      "bestStreak": 2,
+      "hints": 0,
+      "perCategory": {
+        "한국사": {
+          "correct": 0,
+          "total": 3
+        },
+        "과학": {
+          "correct": 2,
+          "total": 3
+        },
+        "지리": {
+          "correct": 1,
+          "total": 3
+        },
+        "예술과 문화": {
+          "correct": 2,
+          "total": 3
+        }
+      },
+      "wrongIds": [
+        1,
+        2,
+        42,
+        13,
+        21,
+        22,
+        33
+      ]
+    },
+    {
+      "id": "S07-2",
+      "date": "2026-11-08T10:17:00.000Z",
+      "name": "사랑",
+      "studentId": "S07",
+      "mode": "normal",
+      "score": 115,
+      "correct": 6,
+      "total": 12,
+      "bestStreak": 3,
+      "hints": 0,
+      "perCategory": {
+        "한국사": {
+          "correct": 2,
+          "total": 3
+        },
+        "과학": {
+          "correct": 1,
+          "total": 3
+        },
+        "지리": {
+          "correct": 1,
+          "total": 3
+        },
+        "예술과 문화": {
+          "correct": 2,
+          "total": 3
+        }
+      },
+      "wrongIds": [
+        10,
+        14,
+        13,
+        28,
+        22,
+        32
+      ]
+    },
+    {
+      "id": "S07-3",
+      "date": "2026-11-09T10:24:00.000Z",
+      "name": "사랑",
+      "studentId": "S07",
+      "mode": "normal",
+      "score": 120,
+      "correct": 5,
+      "total": 12,
+      "bestStreak": 2,
+      "hints": 0,
+      "perCategory": {
+        "한국사": {
+          "correct": 2,
+          "total": 3
+        },
+        "과학": {
+          "correct": 0,
+          "total": 3
+        },
+        "지리": {
+          "correct": 1,
+          "total": 3
+        },
+        "예술과 문화": {
+          "correct": 2,
+          "total": 3
+        }
+      },
+      "wrongIds": [
+        1,
+        18,
+        14,
+        11,
+        43,
+        21,
+        31
+      ]
+    },
+    {
+      "id": "S07-4",
+      "date": "2026-11-10T10:31:00.000Z",
+      "name": "사랑",
+      "studentId": "S07",
+      "mode": "normal",
+      "score": 90,
+      "correct": 6,
+      "total": 12,
+      "bestStreak": 2,
+      "hints": 0,
+      "perCategory": {
+        "한국사": {
+          "correct": 0,
+          "total": 3
+        },
+        "과학": {
+          "correct": 2,
+          "total": 3
+        },
+        "지리": {
+          "correct": 2,
+          "total": 3
+        },
+        "예술과 문화": {
+          "correct": 2,
+          "total": 3
+        }
+      },
+      "wrongIds": [
+        1,
+        42,
+        41,
+        18,
+        22,
+        40
+      ]
+    },
+    {
+      "id": "S07-5",
+      "date": "2026-11-11T10:38:00.000Z",
+      "name": "사랑",
+      "studentId": "S07",
+      "mode": "normal",
+      "score": 90,
+      "correct": 5,
+      "total": 12,
+      "bestStreak": 2,
+      "hints": 0,
+      "perCategory": {
+        "한국사": {
+          "correct": 1,
+          "total": 3
+        },
+        "과학": {
+          "correct": 2,
+          "total": 3
+        },
+        "지리": {
+          "correct": 0,
+          "total": 3
+        },
+        "예술과 문화": {
+          "correct": 2,
+          "total": 3
+        }
+      },
+      "wrongIds": [
+        4,
+        42,
+        19,
+        26,
+        27,
+        29,
+        38
+      ]
+    }
+  ]
+}

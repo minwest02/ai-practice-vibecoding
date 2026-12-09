@@ -1,0 +1,218 @@
+{
+  "sample": true,
+  "note": "선생님 모드 시연용 가상 데이터",
+  "player": {
+    "name": "다솜",
+    "studentId": "S03"
+  },
+  "games": [
+    {
+      "id": "S03-1",
+      "date": "2026-11-03T10:10:00.000Z",
+      "name": "다솜",
+      "studentId": "S03",
+      "mode": "normal",
+      "score": 195,
+      "correct": 9,
+      "total": 12,
+      "bestStreak": 4,
+      "hints": 0,
+      "perCategory": {
+        "한국사": {
+          "correct": 2,
+          "total": 3
+        },
+        "과학": {
+          "correct": 2,
+          "total": 3
+        },
+        "지리": {
+          "correct": 3,
+          "total": 3
+        },
+        "예술과 문화": {
+          "correct": 2,
+          "total": 3
+        }
+      },
+      "wrongIds": [
+        7,
+        19,
+        35
+      ]
+    },
+    {
+      "id": "S03-2",
+      "date": "2026-11-04T10:17:00.000Z",
+      "name": "다솜",
+      "studentId": "S03",
+      "mode": "normal",
+      "score": 110,
+      "correct": 6,
+      "total": 12,
+      "bestStreak": 3,
+      "hints": 0,
+      "perCategory": {
+        "한국사": {
+          "correct": 2,
+          "total": 3
+        },
+        "과학": {
+          "correct": 2,
+          "total": 3
+        },
+        "지리": {
+          "correct": 2,
+          "total": 3
+        },
+        "예술과 문화": {
+          "correct": 0,
+          "total": 3
+        }
+      },
+      "wrongIds": [
+        42,
+        16,
+        30,
+        31,
+        39,
+        37
+      ]
+    },
+    {
+      "id": "S03-3",
+      "date": "2026-11-05T10:24:00.000Z",
+      "name": "다솜",
+      "studentId": "S03",
+      "mode": "normal",
+      "score": 165,
+      "correct": 10,
+      "total": 12,
+      "bestStreak": 4,
+      "hints": 0,
+      "perCategory": {
+        "한국사": {
+          "correct": 3,
+          "total": 3
+        },
+        "과학": {
+          "correct": 2,
+          "total": 3
+        },
+        "지리": {
+          "correct": 2,
+          "total": 3
+        },
+        "예술과 문화": {
+          "correct": 3,
+          "total": 3
+        }
+      },
+      "wrongIds": [
+        19,
+        43
+      ]
+    },
+    {
+      "id": "S03-4",
+      "date": "2026-11-06T10:31:00.000Z",
+      "name": "다솜",
+      "studentId": "S03",
+      "mode": "normal",
+      "score": 275,
+      "correct": 11,
+      "total": 12,
+      "bestStreak": 8,
+      "hints": 0,
+      "perCategory": {
+        "한국사": {
+          "correct": 3,
+          "total": 3
+        },
+        "과학": {
+          "correct": 3,
+          "total": 3
+        },
+        "지리": {
+          "correct": 2,
+          "total": 3
+        },
+        "예술과 문화": {
+          "correct": 3,
+          "total": 3
+        }
+      },
+      "wrongIds": [
+        22
+      ]
+    },
+    {
+      "id": "S03-5",
+      "date": "2026-11-07T10:38:00.000Z",
+      "name": "다솜",
+      "studentId": "S03",
+      "mode": "normal",
+      "score": 235,
+      "correct": 10,
+      "total": 12,
+      "bestStreak": 5,
+      "hints": 0,
+      "perCategory": {
+        "한국사": {
+          "correct": 3,
+          "total": 3
+        },
+        "과학": {
+          "correct": 2,
+          "total": 3
+        },
+        "지리": {
+          "correct": 2,
+          "total": 3
+        },
+        "예술과 문화": {
+          "correct": 3,
+          "total": 3
+        }
+      },
+      "wrongIds": [
+        11,
+        23
+      ]
+    },
+    {
+      "id": "S03-6",
+      "date": "2026-11-08T10:45:00.000Z",
+      "name": "다솜",
+      "studentId": "S03",
+      "mode": "normal",
+      "score": 240,
+      "correct": 10,
+      "total": 12,
+      "bestStreak": 6,
+      "hints": 0,
+      "perCategory": {
+        "한국사": {
+          "correct": 2,
+          "total": 3
+        },
+        "과학": {
+          "correct": 2,
+          "total": 3
+        },
+        "지리": {
+          "correct": 3,
+          "total": 3
+        },
+        "예술과 문화": {
+          "correct": 3,
+          "total": 3
+        }
+      },
+      "wrongIds": [
+        42,
+        20
+      ]
+    }
+  ]
+}

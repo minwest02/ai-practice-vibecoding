@@ -1,0 +1,244 @@
+{
+  "sample": true,
+  "note": "선생님 모드 시연용 가상 데이터",
+  "player": {
+    "name": "아라",
+    "studentId": "S08"
+  },
+  "games": [
+    {
+      "id": "S08-1",
+      "date": "2026-11-08T10:10:00.000Z",
+      "name": "아라",
+      "studentId": "S08",
+      "mode": "normal",
+      "score": 125,
+      "correct": 6,
+      "total": 12,
+      "bestStreak": 4,
+      "hints": 0,
+      "perCategory": {
+        "한국사": {
+          "correct": 1,
+          "total": 3
+        },
+        "과학": {
+          "correct": 1,
+          "total": 3
+        },
+        "지리": {
+          "correct": 3,
+          "total": 3
+        },
+        "예술과 문화": {
+          "correct": 1,
+          "total": 3
+        }
+      },
+      "wrongIds": [
+        4,
+        41,
+        15,
+        16,
+        31,
+        39
+      ]
+    },
+    {
+      "id": "S08-2",
+      "date": "2026-11-09T10:17:00.000Z",
+      "name": "아라",
+      "studentId": "S08",
+      "mode": "normal",
+      "score": 50,
+      "correct": 2,
+      "total": 12,
+      "bestStreak": 1,
+      "hints": 0,
+      "perCategory": {
+        "한국사": {
+          "correct": 0,
+          "total": 3
+        },
+        "과학": {
+          "correct": 0,
+          "total": 3
+        },
+        "지리": {
+          "correct": 1,
+          "total": 3
+        },
+        "예술과 문화": {
+          "correct": 1,
+          "total": 3
+        }
+      },
+      "wrongIds": [
+        8,
+        10,
+        5,
+        17,
+        11,
+        15,
+        22,
+        28,
+        36,
+        37
+      ]
+    },
+    {
+      "id": "S08-3",
+      "date": "2026-11-10T10:24:00.000Z",
+      "name": "아라",
+      "studentId": "S08",
+      "mode": "normal",
+      "score": 90,
+      "correct": 4,
+      "total": 12,
+      "bestStreak": 1,
+      "hints": 0,
+      "perCategory": {
+        "한국사": {
+          "correct": 1,
+          "total": 3
+        },
+        "과학": {
+          "correct": 0,
+          "total": 3
+        },
+        "지리": {
+          "correct": 1,
+          "total": 3
+        },
+        "예술과 문화": {
+          "correct": 2,
+          "total": 3
+        }
+      },
+      "wrongIds": [
+        10,
+        3,
+        11,
+        18,
+        16,
+        27,
+        22,
+        36
+      ]
+    },
+    {
+      "id": "S08-4",
+      "date": "2026-11-11T10:31:00.000Z",
+      "name": "아라",
+      "studentId": "S08",
+      "mode": "normal",
+      "score": 95,
+      "correct": 7,
+      "total": 12,
+      "bestStreak": 3,
+      "hints": 0,
+      "perCategory": {
+        "한국사": {
+          "correct": 2,
+          "total": 3
+        },
+        "과학": {
+          "correct": 1,
+          "total": 3
+        },
+        "지리": {
+          "correct": 1,
+          "total": 3
+        },
+        "예술과 문화": {
+          "correct": 3,
+          "total": 3
+        }
+      },
+      "wrongIds": [
+        8,
+        14,
+        18,
+        21,
+        28
+      ]
+    },
+    {
+      "id": "S08-5",
+      "date": "2026-11-12T10:38:00.000Z",
+      "name": "아라",
+      "studentId": "S08",
+      "mode": "normal",
+      "score": 95,
+      "correct": 5,
+      "total": 12,
+      "bestStreak": 4,
+      "hints": 0,
+      "perCategory": {
+        "한국사": {
+          "correct": 0,
+          "total": 3
+        },
+        "과학": {
+          "correct": 1,
+          "total": 3
+        },
+        "지리": {
+          "correct": 2,
+          "total": 3
+        },
+        "예술과 문화": {
+          "correct": 2,
+          "total": 3
+        }
+      },
+      "wrongIds": [
+        8,
+        6,
+        1,
+        13,
+        16,
+        29,
+        35
+      ]
+    },
+    {
+      "id": "S08-6",
+      "date": "2026-11-13T10:45:00.000Z",
+      "name": "아라",
+      "studentId": "S08",
+      "mode": "normal",
+      "score": 105,
+      "correct": 6,
+      "total": 12,
+      "bestStreak": 3,
+      "hints": 0,
+      "perCategory": {
+        "한국사": {
+          "correct": 2,
+          "total": 3
+        },
+        "과학": {
+          "correct": 2,
+          "total": 3
+        },
+        "지리": {
+          "correct": 1,
+          "total": 3
+        },
+        "예술과 문화": {
+          "correct": 1,
+          "total": 3
+        }
+      },
+      "wrongIds": [
+        42,
+        16,
+        43,
+        28,
+        34,
+        37
+      ]
+    }
+  ]
+}

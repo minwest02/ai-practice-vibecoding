@@ -1,0 +1,182 @@
+{
+  "sample": true,
+  "note": "선생님 모드 시연용 가상 데이터",
+  "player": {
+    "name": "나래",
+    "studentId": "S02"
+  },
+  "games": [
+    {
+      "id": "S02-1",
+      "date": "2026-11-02T10:10:00.000Z",
+      "name": "나래",
+      "studentId": "S02",
+      "mode": "normal",
+      "score": 125,
+      "correct": 7,
+      "total": 12,
+      "bestStreak": 3,
+      "hints": 0,
+      "perCategory": {
+        "한국사": {
+          "correct": 3,
+          "total": 3
+        },
+        "과학": {
+          "correct": 1,
+          "total": 3
+        },
+        "지리": {
+          "correct": 2,
+          "total": 3
+        },
+        "예술과 문화": {
+          "correct": 1,
+          "total": 3
+        }
+      },
+      "wrongIds": [
+        14,
+        13,
+        24,
+        36,
+        34
+      ]
+    },
+    {
+      "id": "S02-2",
+      "date": "2026-11-03T10:17:00.000Z",
+      "name": "나래",
+      "studentId": "S02",
+      "mode": "normal",
+      "score": 145,
+      "correct": 8,
+      "total": 12,
+      "bestStreak": 4,
+      "hints": 0,
+      "perCategory": {
+        "한국사": {
+          "correct": 1,
+          "total": 3
+        },
+        "과학": {
+          "correct": 2,
+          "total": 3
+        },
+        "지리": {
+          "correct": 3,
+          "total": 3
+        },
+        "예술과 문화": {
+          "correct": 2,
+          "total": 3
+        }
+      },
+      "wrongIds": [
+        9,
+        42,
+        15,
+        31
+      ]
+    },
+    {
+      "id": "S02-3",
+      "date": "2026-11-04T10:24:00.000Z",
+      "name": "나래",
+      "studentId": "S02",
+      "mode": "normal",
+      "score": 370,
+      "correct": 12,
+      "total": 12,
+      "bestStreak": 12,
+      "hints": 0,
+      "perCategory": {
+        "한국사": {
+          "correct": 3,
+          "total": 3
+        },
+        "과학": {
+          "correct": 3,
+          "total": 3
+        },
+        "지리": {
+          "correct": 3,
+          "total": 3
+        },
+        "예술과 문화": {
+          "correct": 3,
+          "total": 3
+        }
+      },
+      "wrongIds": []
+    },
+    {
+      "id": "S02-4",
+      "date": "2026-11-05T10:31:00.000Z",
+      "name": "나래",
+      "studentId": "S02",
+      "mode": "normal",
+      "score": 300,
+      "correct": 11,
+      "total": 12,
+      "bestStreak": 10,
+      "hints": 0,
+      "perCategory": {
+        "한국사": {
+          "correct": 2,
+          "total": 3
+        },
+        "과학": {
+          "correct": 3,
+          "total": 3
+        },
+        "지리": {
+          "correct": 3,
+          "total": 3
+        },
+        "예술과 문화": {
+          "correct": 3,
+          "total": 3
+        }
+      },
+      "wrongIds": [
+        4
+      ]
+    },
+    {
+      "id": "S02-5",
+      "date": "2026-11-06T10:38:00.000Z",
+      "name": "나래",
+      "studentId": "S02",
+      "mode": "normal",
+      "score": 180,
+      "correct": 9,
+      "total": 12,
+      "bestStreak": 4,
+      "hints": 0,
+      "perCategory": {
+        "한국사": {
+          "correct": 2,
+          "total": 3
+        },
+        "과학": {
+          "correct": 3,
+          "total": 3
+        },
+        "지리": {
+          "correct": 2,
+          "total": 3
+        },
+        "예술과 문화": {
+          "correct": 2,
+          "total": 3
+        }
+      },
+      "wrongIds": [
+        9,
+        22,
+        34
+      ]
+    }
+  ]
+}

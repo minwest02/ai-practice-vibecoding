@@ -1,0 +1,171 @@
+{
+  "sample": true,
+  "note": "선생님 모드 시연용 가상 데이터",
+  "player": {
+    "name": "가온",
+    "studentId": "S01"
+  },
+  "games": [
+    {
+      "id": "S01-1",
+      "date": "2026-11-01T10:10:00.000Z",
+      "name": "가온",
+      "studentId": "S01",
+      "mode": "normal",
+      "score": 370,
+      "correct": 12,
+      "total": 12,
+      "bestStreak": 12,
+      "hints": 0,
+      "perCategory": {
+        "한국사": {
+          "correct": 3,
+          "total": 3
+        },
+        "과학": {
+          "correct": 3,
+          "total": 3
+        },
+        "지리": {
+          "correct": 3,
+          "total": 3
+        },
+        "예술과 문화": {
+          "correct": 3,
+          "total": 3
+        }
+      },
+      "wrongIds": []
+    },
+    {
+      "id": "S01-2",
+      "date": "2026-11-02T10:17:00.000Z",
+      "name": "가온",
+      "studentId": "S01",
+      "mode": "normal",
+      "score": 230,
+      "correct": 9,
+      "total": 12,
+      "bestStreak": 7,
+      "hints": 0,
+      "perCategory": {
+        "한국사": {
+          "correct": 2,
+          "total": 3
+        },
+        "과학": {
+          "correct": 3,
+          "total": 3
+        },
+        "지리": {
+          "correct": 3,
+          "total": 3
+        },
+        "예술과 문화": {
+          "correct": 1,
+          "total": 3
+        }
+      },
+      "wrongIds": [
+        7,
+        39,
+        31
+      ]
+    },
+    {
+      "id": "S01-3",
+      "date": "2026-11-03T10:24:00.000Z",
+      "name": "가온",
+      "studentId": "S01",
+      "mode": "normal",
+      "score": 410,
+      "correct": 12,
+      "total": 12,
+      "bestStreak": 12,
+      "hints": 0,
+      "perCategory": {
+        "한국사": {
+          "correct": 3,
+          "total": 3
+        },
+        "과학": {
+          "correct": 3,
+          "total": 3
+        },
+        "지리": {
+          "correct": 3,
+          "total": 3
+        },
+        "예술과 문화": {
+          "correct": 3,
+          "total": 3
+        }
+      },
+      "wrongIds": []
+    },
+    {
+      "id": "S01-4",
+      "date": "2026-11-04T10:31:00.000Z",
+      "name": "가온",
+      "studentId": "S01",
+      "mode": "normal",
+      "score": 330,
+      "correct": 11,
+      "total": 12,
+      "bestStreak": 10,
+      "hints": 0,
+      "perCategory": {
+        "한국사": {
+          "correct": 3,
+          "total": 3
+        },
+        "과학": {
+          "correct": 3,
+          "total": 3
+        },
+        "지리": {
+          "correct": 3,
+          "total": 3
+        },
+        "예술과 문화": {
+          "correct": 2,
+          "total": 3
+        }
+      },
+      "wrongIds": [
+        34
+      ]
+    },
+    {
+      "id": "S01-5",
+      "date": "2026-11-05T10:38:00.000Z",
+      "name": "가온",
+      "studentId": "S01",
+      "mode": "normal",
+      "score": 370,
+      "correct": 12,
+      "total": 12,
+      "bestStreak": 12,
+      "hints": 0,
+      "perCategory": {
+        "한국사": {
+          "correct": 3,
+          "total": 3
+        },
+        "과학": {
+          "correct": 3,
+          "total": 3
+        },
+        "지리": {
+          "correct": 3,
+          "total": 3
+        },
+        "예술과 문화": {
+          "correct": 3,
+          "total": 3
+        }
+      },
+      "wrongIds": []
+    }
+  ]
+}
