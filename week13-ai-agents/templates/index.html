@@ -1,0 +1,85 @@
+{% extends 'base.html' %}
+{% block content %}
+{% set step = 3 if recipes else (2 if ingredients else 1) %}
+<ol class="steps" aria-label="진행 단계">
+  <li class="{{ 'done' if step > 1 else 'now' }}">📷 사진 올리기</li>
+  <li class="{{ 'done' if step > 2 else ('now' if step == 2 else '') }}">🥕 재료 확인</li>
+  <li class="{{ 'now' if step == 3 else '' }}">🍳 레시피</li>
+</ol>
+
+<section class="card">
+  <h2>냉장고 사진을 올려 주세요</h2>
+  <p class="sub">AI가 사진 속 식재료를 찾아 드려요. 선반이 잘 보이게 정면에서 찍으면 더 정확해요.</p>
+  <form action="{{ url_for('recognize') }}" method="post" enctype="multipart/form-data" class="js-busy" data-busy="AI가 사진을 살펴보는 중이에요… (10~30초)">
+    <label class="drop" id="drop">
+      <input type="file" name="image" id="image" accept=".jpg,.jpeg,.png,.webp" required>
+      <span class="drop-icon">📷</span>
+      <span id="fileName">사진을 선택하거나 여기로 끌어다 놓으세요</span>
+      <small>jpg · png · webp, {{ max_mb }}MB 이하</small>
+    </label>
+    <button type="submit" class="primary">재료 찾기</button>
+  </form>
+  {% if image %}
+  <div class="split">
+    <img src="{{ url_for('uploaded', name=image) }}" alt="올린 냉장고 사진">
+    <div>
+      <h3>찾은 재료 {{ ingredients|length }}개</h3>
+      <ul class="chips">{% for i in ingredients %}<li>{{ i.name }}{% if i.amount %} <small>{{ i.amount }}</small>{% endif %}</li>{% endfor %}</ul>
+      <p class="sub">빠지거나 틀린 재료는 아래에서 고칠 수 있어요.</p>
+    </div>
+  </div>
+  {% endif %}
+</section>
+
+<section class="card {{ '' if ingredients else 'muted' }}">
+  <h2>재료 확인하고 레시피 받기</h2>
+  <form action="{{ url_for('recipes') }}" method="post" class="js-busy" data-busy="레시피를 만드는 중이에요… (10~30초)">
+    <label for="ingredients">가지고 있는 재료 <span class="sub">쉼표(,)로 구분해서 고치거나 더할 수 있어요</span></label>
+    <textarea id="ingredients" name="ingredients" rows="2" placeholder="예: 달걀, 대파, 밥" required>{{ ingredients|map(attribute='name')|join(', ') }}</textarea>
+    <div class="options">
+      <label>요리 종류 <select name="cuisine">{% for c in cuisines %}<option {% if opts.cuisine == c %}selected{% endif %}>{{ c }}</option>{% endfor %}</select></label>
+      <label>난이도 <select name="difficulty">{% for d in difficulties %}<option {% if opts.difficulty == d %}selected{% endif %}>{{ d }}</option>{% endfor %}</select></label>
+      <label>몇 가지 <select name="count">{% for n in [1,2,3] %}<option value="{{ n }}" {% if (opts.count or 2) == n %}selected{% endif %}>{{ n }}개</option>{% endfor %}</select></label>
+    </div>
+    <button type="submit" class="primary">레시피 추천받기</button>
+  </form>
+</section>
+
+{% if recipes %}
+<section id="recipes" class="recipes">
+  {% for r in recipes %}
+  <article class="card recipe">
+    <header>
+      <h3>{{ r.title }}</h3>
+      <span class="badges"><span class="badge">⏱ {{ r.time_minutes }}분</span><span class="badge">{{ r.difficulty }}</span></span>
+    </header>
+    <h4>재료</h4>
+    <ul class="ing">{% for x in r.ingredients %}<li>{{ x }}</li>{% endfor %}</ul>
+    {% if r.missing %}<p class="missing">🛒 더 필요한 재료: {{ r.missing|join(', ') }}</p>{% endif %}
+    <h4>만드는 법</h4>
+    <ol>{% for s in r.steps %}<li>{{ s }}</li>{% endfor %}</ol>
+    {% if r.title in saved_titles %}
+      <p class="saved">✔ 나의 레시피에 저장됨</p>
+    {% else %}
+      <form action="{{ url_for('save', idx=loop.index0) }}" method="post"><button type="submit" class="ghost">☆ 나의 레시피에 저장{% if not me %} (로그인 필요){% endif %}</button></form>
+    {% endif %}
+  </article>
+  {% endfor %}
+</section>
+{% endif %}
+
+<script>
+  // 선택한 파일 이름 보여 주기 + 끌어다 놓기
+  const input = document.getElementById('image'), drop = document.getElementById('drop'), label = document.getElementById('fileName');
+  const showName = () => { if (input.files[0]) { label.textContent = '✔ ' + input.files[0].name; drop.classList.add('has-file'); } };
+  input.addEventListener('change', showName);
+  ['dragover', 'dragenter'].forEach((t) => drop.addEventListener(t, (e) => { e.preventDefault(); drop.classList.add('over'); }));
+  ['dragleave', 'drop'].forEach((t) => drop.addEventListener(t, () => drop.classList.remove('over')));
+  drop.addEventListener('drop', (e) => { e.preventDefault(); input.files = e.dataTransfer.files; showName(); });
+  // AI 호출 중에는 버튼을 막고 진행 상황 표시 (두 번 눌러 요청이 중복되는 것 방지)
+  document.querySelectorAll('form.js-busy').forEach((f) => f.addEventListener('submit', () => {
+    const b = f.querySelector('button[type=submit]');
+    b.disabled = true; b.innerHTML = '<span class="spinner" aria-hidden="true"></span> ' + f.dataset.busy;
+  }));
+</script>
+{% endblock %}

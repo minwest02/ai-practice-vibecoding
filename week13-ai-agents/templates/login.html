@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="two">
+  <section class="card">
+    <h2>로그인</h2>
+    <form method="post">
+      <label>아이디 <input name="username"></label>
+      <label>비밀번호 <input name="password" type="password"></label>
+      <button type="submit">로그인</button>
+    </form>
+    <form method="post"><input type="hidden" name="demo" value="1"><button type="submit" class="secondary">데모 계정으로 시작</button></form>
+    <p class="hint">테스트 계정: demo / demo1234</p>
+  </section>
+  <section class="card">
+    <h2>회원가입</h2>
+    <form action="{{ url_for('register') }}" method="post">
+      <label>아이디 <input name="username"></label>
+      <label>닉네임 <input name="nickname"></label>
+      <label>비밀번호 (4자 이상) <input name="password" type="password"></label>
+      <button type="submit">가입하기</button>
+    </form>
+  </section>
+</div>
+{% endblock %}
