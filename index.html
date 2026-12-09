@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>인공지능활용실습 — 1~8주차</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+    background: #f6f7fb; color: #1f2430;
+  }
+  header { max-width: 960px; margin: 0 auto; padding: 56px 24px 24px; }
+  header h1 { margin: 0 0 8px; font-size: 32px; }
+  header p { margin: 0; color: #6b7280; }
+  main {
+    max-width: 960px; margin: 0 auto; padding: 0 24px 56px;
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px;
+  }
+  a.card {
+    display: block; background: #fff; border-radius: 16px; padding: 22px; text-decoration: none; color: inherit;
+    border: 1px solid #e5e7eb; transition: transform .15s, box-shadow .15s;
+  }
+  a.card:hover { transform: translateY(-3px); box-shadow: 0 12px 24px rgba(31,36,48,.08); }
+  .week { font-size: 12px; font-weight: 700; color: #4f6df5; letter-spacing: 1px; }
+  .card h2 { margin: 6px 0 8px; font-size: 18px; }
+  .card p { margin: 0; color: #6b7280; font-size: 14px; line-height: 1.5; }
+  .local { border-style: dashed; }
+  footer { text-align: center; color: #9ca3af; font-size: 13px; padding-bottom: 32px; }
+  footer a { color: inherit; }
+</style>
+</head>
+<body>
+<header>
+  <h1>인공지능활용실습</h1>
+  <p>클로드와 클로드 코드로 만든 1~8주차 실습 결과물</p>
+</header>
+<main>
+  <a class="card" href="week01-ai-assistant/"><div class="week">WEEK 01</div><h2>🏠 나만의 시작 페이지</h2><p>클로드 아티팩트로 만든 시계·날씨·검색·기술 뉴스·할 일 위젯</p></a>
+  <a class="card" href="week02-prompt-prd/"><div class="week">WEEK 02</div><h2>💼 마케터 포트폴리오</h2><p>5W1H PRD와 4단계 전략(뼈대→기능→디자인→점검)으로 완성</p></a>
+  <a class="card local" href="https://github.com/minwest02/ai-practice-vibecoding/tree/main/week03-handwriting-recognition"><div class="week">WEEK 03</div><h2>✍️ 손글씨 숫자 인식</h2><p>MNIST + scikit-learn. Python으로 실행하는 데스크톱·웹 버전 (코드 보기)</p></a>
+  <a class="card" href="week04-step-prompts-todo/"><div class="week">WEEK 04</div><h2>📝 할 일 관리 앱</h2><p>PRD를 5단계 프롬프트로 나눠 구현한 카테고리·대시보드·다크 모드 앱</p></a>
+  <a class="card" href="week05-resume-efficiency/"><div class="week">WEEK 05</div><h2>🤖 자동 카테고리 분류</h2><p>키워드 분석으로 업무·개인·공부를 추천하고 재분류</p></a>
+  <a class="card" href="week06-project-management/web_version/"><div class="week">WEEK 06</div><h2>🖥️ 데스크톱 UI</h2><p>캡처 이미지를 전달해 전체 화면 2단 레이아웃으로 개선</p></a>
+  <a class="card" href="week07-hallucination-quiz/"><div class="week">WEEK 07</div><h2>🧠 상식 퀴즈 1단계</h2><p>교차 검증 가이드라인으로 할루시네이션을 막은 40문제 퀴즈</p></a>
+  <a class="card" href="week08-automation-custom-commands/"><div class="week">WEEK 08</div><h2>⚡ 상식 퀴즈 2단계</h2><p>점수 시스템, 일반·스피드·서바이벌 모드, 힌트, 순위표 + 커스텀 명령어</p></a>
+</main>
+<footer><a href="https://github.com/minwest02/ai-practice-vibecoding">GitHub 저장소</a></footer>
+</body>
+</html>

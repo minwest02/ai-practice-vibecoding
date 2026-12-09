@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# 3주차 학습된 모델 캐시 (처음 실행할 때 자동 생성)
+*.joblib
+
+# 클로드 코드 개인 설정 / 비밀 정보
+.claude/settings.local.json
+settings.json
+.env
+
+# 대화 내보내기 파일
+*-conversation.txt
+
+# OS
+.DS_Store
+Thumbs.db
