@@ -5,7 +5,7 @@
 | 항목 | 내용 |
 |---|---|
 | 과목 | 인공지능활용실습 |
-| 이름 / 학번 | (이름) / (학번) |
+| 이름 / 학번 | (박민서) / (243432) |
 | GitHub | [@minwest02](https://github.com/minwest02) |
 | 웹 데모 | https://minwest02.github.io/ai-practice-vibecoding/ (GitHub Pages) |
 
