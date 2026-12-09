@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>상식 퀴즈 게임 — 3단계</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="card">
+  <!-- 3단계: 상단 메뉴 -->
+  <nav class="topnav" aria-label="메뉴">
+    <span class="hello" id="helloName"></span>
+    <button type="button" id="navHome">🏠 처음</button>
+    <button type="button" id="navRank">🏆 순위</button>
+    <button type="button" id="navStats">📊 통계</button>
+    <button type="button" id="navProfile">👤 프로필</button>
+  </nav>
+
+  <!-- 시작 화면: 모드 선택 -->
+  <section class="screen" id="startScreen">
+    <h1>🧠 상식 퀴즈</h1>
+    <p class="muted">한국사 · 과학 · 지리 · 예술과 문화 — 게임 모드를 골라 주세요.</p>
+    <div class="modes" id="modeList">
+      <button type="button" class="mode active" data-mode="normal">
+        <span class="mode-icon">🎯</span>
+        <span><b>일반 모드</b><small>분야별 3문제씩 12문제. 차분하게 풀어요.</small></span>
+      </button>
+      <button type="button" class="mode" data-mode="speed">
+        <span class="mode-icon">⚡</span>
+        <span><b>스피드 퀴즈</b><small>문제당 15초! 빨리 맞힐수록 보너스 점수.</small></span>
+      </button>
+      <button type="button" class="mode" data-mode="survival">
+        <span class="mode-icon">❤️</span>
+        <span><b>서바이벌</b><small>목숨 3개. 모든 분야가 섞여 나오고, 3번 틀리면 끝.</small></span>
+      </button>
+    </div>
+    <ul class="rules">
+      <li>점수: 초급 10점 · 중급 20점 · 고급 30점</li>
+      <li>3문제 연속 정답부터 연속 보너스 +5점씩 (최대 +20)</li>
+      <li>[힌트 사용]을 누르면 힌트를 볼 수 있지만 5점이 차감됩니다</li>
+    </ul>
+    <button class="primary-btn" id="startBtn" type="button">게임 시작</button>
+    <button class="link-btn" id="showRankBtn" type="button">🏆 순위표 보기</button>
+  </section>
+
+  <!-- 문제 화면 -->
+  <section class="screen" id="quizScreen" hidden>
+    <div class="quiz-top">
+      <span class="tag" id="qCategory"></span>
+      <span class="muted" id="qCounter"></span>
+      <span class="score-pill"><b id="qScore">0</b>점</span>
+    </div>
+    <div class="status-row">
+      <span class="difficulty" id="qDifficulty"></span>
+      <span class="streak" id="qStreak"></span>
+      <span class="lives" id="qLives" hidden></span>
+      <span class="timer" id="qTimer" hidden>⏱ <b id="qTimeLeft">15</b>초</span>
+    </div>
+    <div class="progress"><div id="qProgress"></div></div>
+    <div class="timebar" id="qTimebar" hidden><div id="qTimebarFill"></div></div>
+    <p class="question" id="qText"></p>
+    <span class="basis" id="qBasis" hidden></span>
+    <div class="options" id="qOptions"></div>
+    <div class="hint-box" id="qHintBox" hidden></div>
+    <button class="hint-btn" id="hintBtn" type="button">💡 힌트 사용 (-5점)</button>
+    <div class="feedback" id="qFeedback" hidden></div>
+    <button class="primary-btn" id="nextBtn" type="button" hidden>다음 문제</button>
+  </section>
+
+  <!-- 결과 화면 -->
+  <section class="screen" id="resultScreen" hidden>
+    <h1>🏁 결과 <span class="muted mode-label" id="rMode"></span></h1>
+    <p class="score-big" id="rScore"></p>
+    <p class="score-msg muted" id="rMessage"></p>
+    <div class="stats-grid">
+      <div><b id="rCorrect"></b><span>맞힌 문제</span></div>
+      <div><b id="rBestStreak"></b><span>최고 연속 정답</span></div>
+      <div><b id="rHints"></b><span>사용한 힌트</span></div>
+    </div>
+    <div class="breakdown" id="rBreakdown"></div>
+    <form class="save-form" id="saveForm">
+      <input id="nickname" type="text" maxlength="12" placeholder="닉네임 (최대 12자)" aria-label="닉네임" required>
+      <button type="submit">순위 등록</button>
+    </form>
+    <div class="result-actions">
+      <button type="button" class="ghost-btn" id="toRankBtn">🏆 순위 확인</button>
+      <button type="button" class="ghost-btn" id="toStatsBtn">📊 세부 통계</button>
+    </div>
+    <h3 class="review-title" id="rReviewTitle" hidden>틀린 문제 다시 보기</h3>
+    <ol class="review" id="rReview"></ol>
+    <button class="primary-btn" id="restartBtn" type="button">처음으로</button>
+  </section>
+
+  <!-- 순위표 -->
+  <section class="screen" id="rankScreen" hidden>
+    <h1>🏆 순위표</h1>
+    <div class="rank-tabs" id="rankTabs">
+      <button type="button" data-mode="normal" class="active">일반</button>
+      <button type="button" data-mode="speed">스피드</button>
+      <button type="button" data-mode="survival">서바이벌</button>
+    </div>
+    <ol class="ranking" id="rankList"></ol>
+    <p class="muted empty-rank" id="rankEmpty" hidden>아직 기록이 없습니다. 첫 번째 주인공이 되어 보세요!</p>
+    <button class="primary-btn" id="rankBackBtn" type="button">처음으로</button>
+  </section>
+
+  <!-- 3단계: 통계 대시보드 -->
+  <section class="screen" id="statsScreen" hidden>
+    <h1>📊 나의 통계</h1>
+    <p class="muted" id="statsEmpty">아직 플레이 기록이 없습니다. 게임을 한 판 해 보세요!</p>
+    <div id="statsBody" hidden>
+      <div class="stats-grid stats-grid-4">
+        <div><b id="sGames">0</b><span>플레이</span></div>
+        <div><b id="sAvg">0</b><span>평균 점수</span></div>
+        <div><b id="sBest">0</b><span>최고 점수</span></div>
+        <div><b id="sRate">0%</b><span>정답률</span></div>
+      </div>
+      <h3 class="sub-title">카테고리별 정답률</h3>
+      <div class="breakdown" id="sCategory"></div>
+      <h3 class="sub-title">최근 10판 점수</h3>
+      <svg id="sTrend" viewBox="0 0 560 170" role="img" aria-label="최근 점수 추이 그래프"></svg>
+      <h3 class="sub-title">모드별 기록</h3>
+      <table class="mode-table" id="sModes"></table>
+      <div class="result-actions">
+        <button type="button" class="ghost-btn" id="exportResultsBtn">⬇ 결과 파일 내보내기 (선생님 제출용)</button>
+        <button type="button" class="ghost-btn danger-text" id="clearHistoryBtn">기록 지우기</button>
+      </div>
+    </div>
+    <button class="primary-btn" type="button" data-go="startScreen">처음으로</button>
+  </section>
+
+  <!-- 3단계: 프로필 -->
+  <section class="screen" id="profileScreen" hidden>
+    <h1>👤 프로필</h1>
+    <form id="profileForm" class="profile-form">
+      <label>닉네임<input id="pName" maxlength="12" placeholder="최대 12자" required></label>
+      <label>학번 (선택, 선생님 보고서용)<input id="pId" maxlength="12" placeholder="예: 243432"></label>
+      <fieldset>
+        <legend>아바타</legend>
+        <div class="avatars" id="pAvatars"></div>
+      </fieldset>
+      <label>자신 있는 분야
+        <select id="pFavorite">
+          <option value="">선택 안 함</option>
+          <option>한국사</option><option>과학</option><option>지리</option><option>예술과 문화</option>
+        </select>
+      </label>
+      <button class="primary-btn" type="submit">저장</button>
+    </form>
+    <button class="link-btn" type="button" data-go="startScreen">처음으로</button>
+  </section>
+</main>
+
+<script src="questions.js"></script>
+<script src="game.js"></script>
+<script src="stage3.js"></script>
+</body>
+</html>
