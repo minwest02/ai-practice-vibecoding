@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PDF 요약 AI</title>
+<style>
+  :root { --bg: #f5f7fb; --card: #fff; --ink: #1f2a44; --muted: #6b7690; --line: #e3e8f2; --accent: #3d5afe; --soft: #eef1ff; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif; line-height: 1.6; }
+  main { max-width: 820px; margin: 0 auto; padding: 32px 18px 60px; }
+  h1 { margin: 0; font-size: 28px; }
+  .sub { color: var(--muted); margin: 4px 0 0; }
+  .mode-tag { display: inline-block; margin-top: 10px; font-size: 13px; padding: 4px 12px; border-radius: 999px; background: var(--soft); color: var(--accent); }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 22px; margin-top: 18px; }
+  .drop { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 30px 16px; border: 2px dashed #c5cdf0; border-radius: 14px; background: #fafbff; cursor: pointer; text-align: center; font-weight: 600; }
+  .drop.over, .drop:hover { border-color: var(--accent); background: var(--soft); }
+  .drop input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+  .drop small { color: var(--muted); font-weight: 400; }
+  .info { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 14px; }
+  .info div { background: var(--bg); border-radius: 12px; padding: 10px 12px; }
+  .info b { display: block; font-size: 18px; }
+  .info span { color: var(--muted); font-size: 13px; }
+  fieldset { border: 0; padding: 0; margin: 16px 0 0; }
+  legend { font-weight: 700; margin-bottom: 8px; }
+  .modes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .modes label { border: 1.5px solid var(--line); border-radius: 12px; padding: 10px; cursor: pointer; text-align: center; font-weight: 600; }
+  .modes label small { display: block; color: var(--muted); font-weight: 400; font-size: 12px; }
+  .modes input { position: absolute; opacity: 0; }
+  .modes input:checked + label { border-color: var(--accent); background: var(--soft); color: var(--accent); }
+  .modes input:focus-visible + label { outline: 3px solid #c7d0ff; }
+  button { font: inherit; font-weight: 700; border: 0; border-radius: 12px; padding: 12px 20px; cursor: pointer; min-height: 46px; }
+  .primary { background: var(--accent); color: #fff; width: 100%; margin-top: 16px; font-size: 16px; }
+  .primary:disabled { background: #a9b5f5; cursor: not-allowed; }
+  .ghost { background: var(--soft); color: var(--accent); }
+  .progress { height: 6px; background: var(--line); border-radius: 99px; overflow: hidden; margin-top: 12px; }
+  .progress div { height: 100%; width: 0; background: var(--accent); transition: width .2s; }
+  .status { color: var(--muted); font-size: 14px; margin-top: 6px; min-height: 1.4em; }
+  .error { background: #fff1f1; border: 1px solid #f5c2c2; color: #a12a2a; padding: 10px 14px; border-radius: 12px; margin-top: 12px; }
+  .output { white-space: pre-wrap; font-size: 16px; }
+  .output .kw { display: inline-block; background: var(--soft); color: var(--accent); border-radius: 999px; padding: 4px 12px; margin: 4px 6px 4px 0; font-weight: 600; }
+  .tools { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+  .src { color: var(--muted); font-size: 12px; margin-top: 10px; }
+  details { margin-top: 14px; }
+  details pre { white-space: pre-wrap; max-height: 260px; overflow: auto; background: var(--bg); padding: 12px; border-radius: 10px; font-size: 13px; }
+  @media (max-width: 600px) { .modes { grid-template-columns: repeat(2, 1fr); } .info { grid-template-columns: 1fr 1fr; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>📄 PDF 요약 AI</h1>
+  <p class="sub">PDF를 올리면 글자를 뽑아 요약·정리·분석해 드려요. 파일은 서버에 저장되지 않아요.</p>
+  <span class="mode-tag" id="modeTag">연결 확인 중…</span>
+
+  <section class="card">
+    <label class="drop" id="drop">
+      <input type="file" id="file" accept="application/pdf,.pdf">
+      <span style="font-size:34px">📥</span>
+      <span id="fileLabel">PDF를 선택하거나 여기로 끌어다 놓으세요</span>
+      <small>최대 20MB · 글자가 들어 있는 PDF (스캔 이미지는 지원하지 않아요)</small>
+    </label>
+    <div class="progress" aria-hidden="true"><div id="bar"></div></div>
+    <p class="status" id="status" role="status"></p>
+    <div class="error" id="error" hidden role="alert"></div>
+    <div class="info" id="info" hidden>
+      <div><b id="iPages">-</b><span>쪽</span></div>
+      <div><b id="iChars">-</b><span>글자</span></div>
+      <div><b id="iTime">-</b><span>예상 읽기 시간</span></div>
+    </div>
+
+    <fieldset>
+      <legend>요약 방식</legend>
+      <div class="modes">
+        <input type="radio" name="mode" id="m-general" value="general" checked><label for="m-general">일반 요약<small>문단 3~5개</small></label>
+        <input type="radio" name="mode" id="m-brief" value="brief"><label for="m-brief">간단 요약<small>3줄</small></label>
+        <input type="radio" name="mode" id="m-points" value="points"><label for="m-points">핵심 정리<small>항목별 목록</small></label>
+        <input type="radio" name="mode" id="m-keywords" value="keywords"><label for="m-keywords">키워드<small>핵심 단어 10개</small></label>
+      </div>
+    </fieldset>
+    <button class="primary" id="run" disabled>요약 생성하기</button>
+  </section>
+
+  <section class="card" id="resultCard" hidden>
+    <h2 style="margin-top:0;font-size:19px" id="resultTitle">요약 결과</h2>
+    <div class="output" id="output" aria-live="polite"></div>
+    <div class="tools">
+      <button class="ghost" id="copy" type="button">📋 복사</button>
+      <button class="ghost" id="download" type="button">⬇ 마크다운 저장</button>
+    </div>
+    <p class="src" id="source"></p>
+    <details><summary>추출한 원문 보기</summary><pre id="rawText"></pre></details>
+  </section>
+</main>
+
+<script type="module">
+import * as pdfjsLib from 'https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.min.mjs';
+pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.worker.min.mjs';
+
+const $ = (id) => document.getElementById(id);
+const MAX_MB = 20;
+const CHUNK = 6000; // ai-integration-specialist: 무료 모델 문맥 길이를 고려한 분할 크기(글자)
+const MODES = {
+  general: { name: '일반 요약', prompt: '다음 문서를 3~5개 문단으로 요약하세요. 문서에 없는 내용은 추가하지 마세요.' },
+  brief: { name: '간단 요약', prompt: '다음 문서의 핵심을 정확히 3줄로 요약하세요. 각 줄은 "- "로 시작하세요. 문서에 없는 내용은 추가하지 마세요.' },
+  points: { name: '핵심 정리', prompt: '다음 문서를 주제별 소제목과 항목 목록으로 정리하세요. 소제목은 "## ", 항목은 "- "로 시작하세요. 문서에 없는 내용은 추가하지 마세요.' },
+  keywords: { name: '키워드', prompt: '다음 문서의 핵심 키워드 10개를 중요한 순서대로 쉼표로만 구분해 답하세요. 다른 말은 쓰지 마세요.' },
+};
+let docText = '';
+let fileName = '';
+let proxy = false;
+
+// ===== 연결 확인 (backend-developer) =====
+async function checkProxy() {
+  try { const h = await (await fetch('/api/health')).json(); proxy = h.proxy && h.key; } catch { proxy = false; }
+  $('modeTag').textContent = proxy ? '✨ AI 요약 (DeepSeek · serve.py 중계)' : '📖 오프라인 요약 (문장 추출 방식)';
+}
+
+async function callAI(system, user) {
+  const r = await fetch('/api/chat', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ messages: [{ role: 'system', content: system }, { role: 'user', content: user }] }) });
+  const d = await r.json();
+  if (!r.ok) throw new Error(d.error || `오류 ${r.status}`);
+  return d.content.trim();
+}
+
+// ===== PDF 텍스트 추출 =====
+function setProgress(p, msg) { $('bar').style.width = `${Math.round(p * 100)}%`; $('status').textContent = msg; }
+function showError(msg) { $('error').hidden = !msg; $('error').textContent = msg || ''; }
+
+async function extract(file) {
+  const pdf = await pdfjsLib.getDocument({ data: await file.arrayBuffer() }).promise;
+  const pages = [];
+  for (let i = 1; i <= pdf.numPages; i += 1) {
+    const content = await (await pdf.getPage(i)).getTextContent();
+    let line = '';
+    let text = '';
+    let lastY = null;
+    for (const item of content.items) {
+      const y = item.transform ? item.transform[5] : null;
+      if (lastY !== null && y !== null && Math.abs(y - lastY) > 2) { text += line.trim() + '\n'; line = ''; }
+      line += item.str + (item.hasEOL ? '\n' : '');
+      lastY = y;
+    }
+    pages.push((text + line).replace(/[ \t]+\n/g, '\n').trim());
+    setProgress(i / pdf.numPages * 0.5, `글자 추출 중… ${i} / ${pdf.numPages}쪽`);
+  }
+  return { pages: pdf.numPages, text: pages.join('\n\n').replace(/\n{3,}/g, '\n\n').trim() };
+}
+
+async function loadFile(file) {
+  showError('');
+  $('resultCard').hidden = true;
+  $('run').disabled = true;
+  if (!file) return;
+  if (!/\.pdf$/i.test(file.name) && file.type !== 'application/pdf') return showError('PDF 파일만 올릴 수 있어요.');
+  if (file.size > MAX_MB * 1024 * 1024) return showError(`파일이 너무 커요. ${MAX_MB}MB 이하의 PDF를 올려 주세요.`);
+  fileName = file.name.replace(/\.pdf$/i, '');
+  $('fileLabel').textContent = `✔ ${file.name}`;
+  try {
+    const { pages, text } = await extract(file);
+    docText = text;
+    $('info').hidden = false;
+    $('iPages').textContent = pages;
+    $('iChars').textContent = text.replace(/\s/g, '').length.toLocaleString();
+    $('iTime').textContent = `${Math.max(1, Math.round(text.length / 500))}분`;
+    if (text.replace(/\s/g, '').length < 30) {
+      setProgress(0, '');
+      return showError('PDF에서 글자를 찾지 못했어요. 스캔한 이미지 PDF는 글자를 뽑을 수 없어요.');
+    }
+    setProgress(0.5, '준비 완료 — 요약 방식을 고르고 [요약 생성하기]를 누르세요.');
+    $('run').disabled = false;
+  } catch (e) {
+    setProgress(0, '');
+    showError(`PDF를 읽지 못했어요 (${e.name === 'PasswordException' ? '암호가 걸린 PDF' : '손상되었거나 지원하지 않는 형식'}).`);
+  }
+}
+
+// ===== 오프라인 요약 (ai-integration-specialist): 단어 빈도로 문장 점수를 매겨 뽑는다 =====
+const STOP = new Set(['그리고', '하지만', '그러나', '또한', '이것', '그것', '있다', '없다', '한다', '된다', '수', '것', '등', '때', '이', '그', '저', '및', '위해', '대한', '통해', '있는', '하는', '되는', '이다', '같은', '예를', '들어', '첫째', '둘째', '셋째', '넷째', '문서', '샘플']);
+const JOSA = /(으로써|으로서|에서는|에게서|이라는|으로|에서|에게|까지|부터|보다|처럼|이나|이란|라는|하고|와는|과는|이는|에는|은|는|이|가|을|를|의|에|도|와|과|로|만|란)$/;
+function words(s) {
+  return (s.match(/[가-힣A-Za-z0-9]{2,}/g) || []).map((w) => w.replace(JOSA, '')).filter((w) => w.length >= 2 && !STOP.has(w));
+}
+function sentences(text) {
+  return text.replace(/\n(?!\n)/g, ' ').split(/(?<=[.!?。]|다\.)\s+|\n\n+/).map((s) => s.trim()).filter((s) => s.length > 15 && !/^\d+\.\s*\S{0,20}$/.test(s));
+}
+function freq(text) {
+  const f = {};
+  words(text).forEach((w) => { f[w] = (f[w] || 0) + 1; });
+  return f;
+}
+function offlineSummary(text, mode) {
+  const f = freq(text);
+  if (mode === 'keywords') {
+    return Object.entries(f).sort((a, b) => b[1] - a[1]).slice(0, 10).map(([w]) => w).join(', ');
+  }
+  const sents = sentences(text);
+  const scored = sents.map((s, i) => {
+    const ws = words(s);
+    const score = ws.reduce((a, w) => a + (f[w] || 0), 0) / Math.max(4, ws.length) + (i < 2 ? 0.5 : 0);
+    return { s, i, score };
+  });
+  const n = { brief: 3, general: 6, points: 8 }[mode];
+  const picked = scored.sort((a, b) => b.score - a.score).slice(0, n).sort((a, b) => a.i - b.i).map((x) => x.s);
+  if (mode === 'brief' || mode === 'points') return picked.map((s) => `- ${s}`).join('\n');
+  return picked.reduce((acc, s, k) => acc + s + (k % 2 ? '\n\n' : ' '), '').trim();
+}
+
+// ===== AI 요약: 길면 나눠서 요약한 뒤 합친다 (map-reduce) =====
+function split(text) {
+  const parts = [];
+  for (let i = 0; i < text.length; i += CHUNK) {
+    let end = Math.min(text.length, i + CHUNK);
+    const cut = text.lastIndexOf('\n', end);
+    if (end < text.length && cut > i + CHUNK / 2) end = cut;
+    parts.push(text.slice(i, end));
+    i = end - CHUNK;
+  }
+  return parts;
+}
+async function aiSummary(text, mode) {
+  const system = '당신은 문서를 정확하게 요약하는 한국어 편집자입니다. 원문에 없는 사실은 절대 만들지 않습니다.';
+  const parts = split(text);
+  let material = text;
+  if (parts.length > 1) {
+    const notes = [];
+    for (let i = 0; i < parts.length; i += 1) {
+      setProgress(0.5 + (i / (parts.length + 1)) * 0.5, `긴 문서라 나눠서 읽는 중… ${i + 1} / ${parts.length}`);
+      notes.push(await callAI(system, `다음은 긴 문서의 ${i + 1}번째 부분입니다. 핵심 내용을 빠짐없이 목록으로 정리하세요.\n\n${parts[i]}`));
+    }
+    material = notes.join('\n');
+  }
+  setProgress(0.9, '요약을 정리하는 중…');
+  return callAI(system, `${MODES[mode].prompt}\n\n---\n${material}`);
+}
+
+// ===== 결과 표시 (frontend-developer) =====
+function renderOutput(text, mode) {
+  const out = $('output');
+  out.innerHTML = '';
+  if (mode === 'keywords') {
+    text.split(/[,\n]/).map((k) => k.replace(/^[-\d.\s]+/, '').trim()).filter(Boolean).forEach((k) => {
+      const span = document.createElement('span');
+      span.className = 'kw';
+      span.textContent = k;
+      out.appendChild(span);
+    });
+  } else {
+    out.textContent = text;
+  }
+}
+
+$('run').addEventListener('click', async () => {
+  const mode = document.querySelector('input[name=mode]:checked').value;
+  showError('');
+  $('run').disabled = true;
+  $('run').textContent = '요약하는 중…';
+  let result;
+  let source;
+  try {
+    if (proxy) {
+      result = await aiSummary(docText, mode);
+      source = 'AI 요약 (DeepSeek)';
+    } else {
+      result = offlineSummary(docText, mode);
+      source = '오프라인 요약 — 원문에서 중요한 문장을 골라 보여 줍니다 (AI 연결 없음)';
+    }
+  } catch (e) {
+    result = offlineSummary(docText, mode);
+    source = `AI 연결 실패(${e.message}) → 오프라인 요약으로 대신 보여 드려요`;
+  }
+  renderOutput(result, mode);
+  $('resultTitle').textContent = `${MODES[mode].name} — ${fileName}`;
+  $('source').textContent = source;
+  $('rawText').textContent = docText;
+  $('resultCard').hidden = false;
+  $('resultCard').dataset.markdown = `# ${fileName} — ${MODES[mode].name}\n\n${result}\n`;
+  setProgress(1, '완료!');
+  $('run').disabled = false;
+  $('run').textContent = '요약 생성하기';
+  $('resultCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+});
+
+$('copy').addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText($('resultCard').dataset.markdown); $('copy').textContent = '✔ 복사됨'; } catch { $('copy').textContent = '복사할 수 없어요'; }
+  setTimeout(() => { $('copy').textContent = '📋 복사'; }, 1500);
+});
+$('download').addEventListener('click', () => {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([$('resultCard').dataset.markdown], { type: 'text/markdown' }));
+  a.download = `${fileName}_요약.md`;
+  a.click();
+  URL.revokeObjectURL(a.href);
+});
+
+const input = $('file');
+const drop = $('drop');
+input.addEventListener('change', () => loadFile(input.files[0]));
+['dragover', 'dragenter'].forEach((t) => drop.addEventListener(t, (e) => { e.preventDefault(); drop.classList.add('over'); }));
+['dragleave', 'drop'].forEach((t) => drop.addEventListener(t, () => drop.classList.remove('over')));
+drop.addEventListener('drop', (e) => { e.preventDefault(); loadFile(e.dataTransfer.files[0]); });
+
+checkProxy();
+window.__pdfApp = { offlineSummary, split, sentences }; // QA 테스트용
+</script>
+</body>
+</html>
