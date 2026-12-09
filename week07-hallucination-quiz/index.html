@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>상식 퀴즈 게임</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="card">
+  <!-- 시작 화면 -->
+  <section class="screen" id="startScreen">
+    <h1>🧠 상식 퀴즈</h1>
+    <p class="muted">네 가지 분야에서 문제가 출제됩니다. 몇 문제나 맞힐 수 있을까요?</p>
+    <div class="categories">
+      <div class="cat cat-한국사">📜 <div>한국사<small>우리 역사</small></div></div>
+      <div class="cat cat-과학">🔬 <div>과학<small>자연의 원리</small></div></div>
+      <div class="cat cat-지리">🌏 <div>지리<small>세계와 우리 땅</small></div></div>
+      <div class="cat cat-예술과-문화">🎨 <div>예술과 문화<small>그림·음악·문학</small></div></div>
+    </div>
+    <ul class="rules">
+      <li>분야별 3문제씩, 모두 12문제가 순서대로 나옵니다.</li>
+      <li>답을 고르면 바로 정답 여부와 해설을 보여 줍니다.</li>
+      <li>'가장', '최초' 같은 표현에는 측정 기준을 함께 표시합니다.</li>
+    </ul>
+    <button class="primary-btn" id="startBtn" type="button">게임 시작</button>
+  </section>
+
+  <!-- 문제 화면 -->
+  <section class="screen" id="quizScreen" hidden>
+    <div class="quiz-top">
+      <span class="tag" id="qCategory"></span>
+      <span class="muted" id="qCounter"></span>
+      <span><b id="qScore">0</b>점</span>
+    </div>
+    <div class="progress"><div id="qProgress"></div></div>
+    <p class="question" id="qText"></p>
+    <span class="basis" id="qBasis" hidden></span>
+    <div class="options" id="qOptions"></div>
+    <div class="feedback" id="qFeedback" hidden></div>
+    <button class="primary-btn" id="nextBtn" type="button" hidden>다음 문제</button>
+  </section>
+
+  <!-- 결과 화면 -->
+  <section class="screen" id="resultScreen" hidden>
+    <h1>🏁 결과</h1>
+    <p class="score-big" id="rScore"></p>
+    <p class="score-msg muted" id="rMessage"></p>
+    <div class="breakdown" id="rBreakdown"></div>
+    <h3 class="review-title" id="rReviewTitle" hidden>틀린 문제 다시 보기</h3>
+    <ol class="review" id="rReview"></ol>
+    <button class="primary-btn" id="restartBtn" type="button">다시 하기</button>
+  </section>
+</main>
+
+<script src="questions.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
