@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<!-- Created: 2026-12-09 19:10 (KST) -->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Handwritten Digit Recognition</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    background: linear-gradient(135deg, #e8f0fe, #fce8e6);
+    color: #202124;
+  }
+  .card {
+    background: #fff; border-radius: 20px; padding: 28px 32px;
+    box-shadow: 0 20px 50px rgba(0,0,0,.12); display: grid;
+    grid-template-columns: auto 260px; gap: 32px;
+  }
+  @media (max-width: 680px) { .card { grid-template-columns: 1fr; } }
+  h1 { margin: 0 0 4px; font-size: 22px; }
+  .sub { color: #5f6368; font-size: 13px; margin-bottom: 16px; }
+  canvas {
+    border: 2px solid #202124; border-radius: 12px; touch-action: none;
+    cursor: crosshair; display: block; background: #fff;
+  }
+  .buttons { display: flex; gap: 10px; margin-top: 14px; }
+  button { flex: 1; padding: 12px; font-size: 15px; border-radius: 10px; border: 0; cursor: pointer; }
+  #clearBtn { background: #f1f3f4; }
+  #recognizeBtn { background: #1a73e8; color: #fff; }
+  button:disabled { opacity: .6; cursor: wait; }
+  .result-digit { font-size: 96px; font-weight: 800; text-align: center; line-height: 1; margin-top: 8px; }
+  .result-conf { text-align: center; color: #5f6368; margin-bottom: 18px; min-height: 20px; }
+  .bar { display: grid; grid-template-columns: 16px 1fr 48px; gap: 8px; align-items: center; font-size: 13px; margin-bottom: 5px; }
+  .track { height: 10px; background: #f1f3f4; border-radius: 6px; overflow: hidden; }
+  .fill { height: 100%; width: 0; background: #1a73e8; transition: width .3s; }
+  .bar.top .fill { background: #34a853; }
+  .error { color: #d93025; }
+</style>
+</head>
+<body>
+<div class="card">
+  <div>
+    <h1>Handwritten Digit Recognition</h1>
+    <div class="sub">Model: {{ dataset }} · test accuracy {{ "%.1f"|format(accuracy) }}%</div>
+    <canvas id="pad" width="280" height="280" aria-label="Drawing area"></canvas>
+    <div class="buttons">
+      <button id="clearBtn" type="button">Clear</button>
+      <button id="recognizeBtn" type="button">Recognize</button>
+    </div>
+  </div>
+  <div>
+    <div class="sub">Prediction</div>
+    <div class="result-digit" id="digit">?</div>
+    <div class="result-conf" id="conf">Draw a digit (0-9) and press Recognize</div>
+    <div id="bars"></div>
+  </div>
+</div>
+
+<script>
+const pad = document.getElementById('pad');
+const ctx = pad.getContext('2d');
+let drawing = false;
+let last = null;
+
+function resetPad() {
+  ctx.fillStyle = '#fff';
+  ctx.fillRect(0, 0, pad.width, pad.height);
+}
+resetPad();
+ctx.lineWidth = 18;
+ctx.lineCap = 'round';
+ctx.lineJoin = 'round';
+ctx.strokeStyle = '#000';
+
+function pos(e) {
+  const r = pad.getBoundingClientRect();
+  return { x: (e.clientX - r.left) * pad.width / r.width, y: (e.clientY - r.top) * pad.height / r.height };
+}
+pad.addEventListener('pointerdown', (e) => {
+  drawing = true; last = pos(e); pad.setPointerCapture(e.pointerId);
+  ctx.beginPath(); ctx.arc(last.x, last.y, 9, 0, Math.PI * 2); ctx.fillStyle = '#000'; ctx.fill();
+});
+pad.addEventListener('pointermove', (e) => {
+  if (!drawing) return;
+  const p = pos(e);
+  ctx.beginPath(); ctx.moveTo(last.x, last.y); ctx.lineTo(p.x, p.y); ctx.stroke();
+  last = p;
+});
+['pointerup', 'pointercancel', 'pointerleave'].forEach((t) => pad.addEventListener(t, () => { drawing = false; }));
+
+function renderBars(probs) {
+  const bars = document.getElementById('bars');
+  bars.innerHTML = '';
+  const best = probs.indexOf(Math.max(...probs));
+  probs.forEach((p, d) => {
+    const row = document.createElement('div');
+    row.className = 'bar' + (d === best ? ' top' : '');
+    row.innerHTML = `<b>${d}</b><div class="track"><div class="fill"></div></div><span>${(p * 100).toFixed(1)}%</span>`;
+    bars.appendChild(row);
+    requestAnimationFrame(() => { row.querySelector('.fill').style.width = (p * 100) + '%'; });
+  });
+}
+
+document.getElementById('clearBtn').addEventListener('click', () => {
+  resetPad();
+  document.getElementById('digit').textContent = '?';
+  document.getElementById('conf').textContent = 'Draw a digit (0-9) and press Recognize';
+  document.getElementById('conf').classList.remove('error');
+  document.getElementById('bars').innerHTML = '';
+});
+
+document.getElementById('recognizeBtn').addEventListener('click', async () => {
+  const btn = document.getElementById('recognizeBtn');
+  const conf = document.getElementById('conf');
+  btn.disabled = true;
+  try {
+    const res = await fetch('/predict', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ image: pad.toDataURL('image/png') }),
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || 'Request failed');
+    document.getElementById('digit').textContent = data.digit;
+    conf.classList.remove('error');
+    conf.textContent = `Confidence ${(data.confidence * 100).toFixed(1)}%`;
+    renderBars(data.probabilities);
+  } catch (err) {
+    conf.classList.add('error');
+    conf.textContent = err.message;
+  } finally {
+    btn.disabled = false;
+  }
+});
+</script>
+</body>
+</html>
