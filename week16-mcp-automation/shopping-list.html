@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>쇼핑 리스트</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; background: #f0f4f8; font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif; color: #1e293b; display: flex; justify-content: center; padding: 40px 16px; }
+  main { width: 100%; max-width: 460px; background: #fff; border-radius: 18px; padding: 26px; box-shadow: 0 10px 30px rgba(15, 23, 42, .08); align-self: flex-start; }
+  h1 { margin: 0 0 4px; font-size: 26px; }
+  .summary { color: #64748b; margin: 0 0 18px; font-size: 14px; }
+  form { display: flex; gap: 8px; }
+  input[type=text] { flex: 1; font: inherit; padding: 12px 14px; border: 1.5px solid #cbd5e1; border-radius: 12px; }
+  input[type=text]:focus { outline: 3px solid #bfdbfe; border-color: #3b82f6; }
+  button { font: inherit; font-weight: 700; border: 0; border-radius: 12px; cursor: pointer; }
+  .add { background: #2563eb; color: #fff; padding: 0 18px; }
+  .msg { color: #dc2626; font-size: 13px; min-height: 1.3em; margin: 6px 0 10px; }
+  ul { list-style: none; padding: 0; margin: 0; }
+  li { display: flex; align-items: center; gap: 12px; padding: 12px 6px; border-bottom: 1px solid #f1f5f9; }
+  li input { width: 20px; height: 20px; accent-color: #16a34a; cursor: pointer; }
+  li label { flex: 1; cursor: pointer; }
+  li.done label { text-decoration: line-through; color: #94a3b8; }
+  .del { background: none; color: #94a3b8; font-size: 18px; padding: 4px 8px; }
+  .del:hover { color: #dc2626; background: #fef2f2; }
+  .empty { color: #94a3b8; text-align: center; padding: 24px 0; }
+  .footer { display: flex; justify-content: flex-end; margin-top: 12px; }
+  .clear { background: #f1f5f9; color: #475569; padding: 8px 12px; font-size: 13px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>🛒 쇼핑 리스트</h1>
+  <p class="summary" id="summary" aria-live="polite"></p>
+  <form id="form">
+    <input type="text" id="itemInput" placeholder="살 물건을 입력하세요" maxlength="40" aria-label="아이템 이름" autocomplete="off">
+    <button class="add" id="addBtn" type="submit">추가</button>
+  </form>
+  <p class="msg" id="msg" role="alert"></p>
+  <ul id="list"></ul>
+  <div class="footer"><button class="clear" id="clearDone" type="button" hidden>구매한 항목 지우기</button></div>
+</main>
+<script>
+  const KEY = 'shopping.items';
+  const $ = (id) => document.getElementById(id);
+  let items = [];
+  try { items = JSON.parse(localStorage.getItem(KEY)) || []; } catch { items = []; }
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(items)); } catch { /* 저장 불가 */ } };
+
+  function render() {
+    const list = $('list');
+    list.innerHTML = '';
+    if (!items.length) list.innerHTML = '<li class="empty">리스트가 비어 있어요</li>';
+    items.forEach((it) => {
+      const li = document.createElement('li');
+      li.className = it.done ? 'done' : '';
+      li.dataset.id = it.id;
+      const box = document.createElement('input');
+      box.type = 'checkbox';
+      box.id = `c-${it.id}`;
+      box.checked = it.done;
+      box.addEventListener('change', () => { it.done = box.checked; save(); render(); });
+      const label = document.createElement('label');
+      label.htmlFor = box.id;
+      label.textContent = it.name;
+      const del = document.createElement('button');
+      del.className = 'del';
+      del.type = 'button';
+      del.textContent = '✕';
+      del.setAttribute('aria-label', `${it.name} 삭제`);
+      del.addEventListener('click', () => { items = items.filter((x) => x.id !== it.id); save(); render(); });
+      li.append(box, label, del);
+      list.appendChild(li);
+    });
+    const done = items.filter((x) => x.done).length;
+    $('summary').textContent = items.length ? `전체 ${items.length}개 · 구매 완료 ${done}개` : '사야 할 물건을 추가해 보세요';
+    $('clearDone').hidden = !done;
+  }
+
+  $('form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const name = $('itemInput').value.trim();
+    if (!name) { $('msg').textContent = '아이템 이름을 입력하세요.'; return; }
+    if (items.some((x) => x.name === name && !x.done)) { $('msg').textContent = `'${name}'은(는) 이미 리스트에 있어요.`; return; }
+    $('msg').textContent = '';
+    items.push({ id: Date.now().toString(36) + Math.random().toString(36).slice(2, 5), name, done: false });
+    save();
+    $('itemInput').value = '';
+    $('itemInput').focus();
+    render();
+  });
+  $('clearDone').addEventListener('click', () => { items = items.filter((x) => !x.done); save(); render(); });
+  render();
+</script>
+</body>
+</html>
