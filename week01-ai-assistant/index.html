@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>나만의 시작 페이지</title>
+<style>
+  :root {
+    --bg: #f8f9fa;
+    --ink: #202124;
+    --muted: #5f6368;
+    --line: #dadce0;
+    --blue: #1a73e8;
+    --note-yellow: #fff8c5;
+    --note-blue: #e3f0ff;
+    --note-green: #e6f6e9;
+    --note-pink: #fde8ef;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+  }
+  header {
+    text-align: center;
+    padding: 48px 16px 24px;
+  }
+  .logo {
+    font-size: 44px;
+    font-weight: 700;
+    letter-spacing: -1px;
+    margin: 0 0 20px;
+  }
+  .logo span:nth-child(1) { color: #4285f4; }
+  .logo span:nth-child(2) { color: #ea4335; }
+  .logo span:nth-child(3) { color: #fbbc05; }
+  .logo span:nth-child(4) { color: #34a853; }
+  form.search {
+    display: flex;
+    max-width: 600px;
+    margin: 0 auto;
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    background: #fff;
+    padding: 4px 6px 4px 20px;
+    transition: box-shadow .2s;
+  }
+  form.search:focus-within { box-shadow: 0 1px 6px rgba(32,33,36,.28); border-color: transparent; }
+  form.search input {
+    flex: 1;
+    border: 0;
+    outline: 0;
+    font-size: 16px;
+    padding: 10px 0;
+    background: transparent;
+  }
+  form.search button {
+    border: 0;
+    background: var(--blue);
+    color: #fff;
+    border-radius: 20px;
+    padding: 0 18px;
+    font-size: 14px;
+    cursor: pointer;
+  }
+  main {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 16px 16px 48px;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);  /* 한 열에 두 개씩 */
+    gap: 24px;
+  }
+  @media (max-width: 720px) { main { grid-template-columns: 1fr; } }
+
+  /* 메모지(sticky note) 스타일 위젯 */
+  .note {
+    position: relative;
+    padding: 28px 22px 22px;
+    border-radius: 4px;
+    box-shadow: 0 2px 4px rgba(0,0,0,.08), 0 8px 16px rgba(0,0,0,.06);
+    min-height: 220px;
+  }
+  .note::before {            /* 테이프 */
+    content: "";
+    position: absolute;
+    top: -10px; left: 50%;
+    width: 90px; height: 22px;
+    transform: translateX(-50%) rotate(-2deg);
+    background: rgba(255,255,255,.65);
+    box-shadow: 0 1px 2px rgba(0,0,0,.1);
+  }
+  .note:nth-child(1) { background: var(--note-yellow); transform: rotate(-.6deg); }
+  .note:nth-child(2) { background: var(--note-green);  transform: rotate(.5deg); }
+  .note:nth-child(3) { background: var(--note-blue);   transform: rotate(.4deg); }
+  .note:nth-child(4) { background: var(--note-pink);   transform: rotate(-.5deg); }
+  .note h2 {
+    margin: 0 0 14px;
+    font-size: 17px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .muted { color: var(--muted); font-size: 13px; }
+
+  /* 시계 */
+  .clock-time { font-size: 52px; font-weight: 700; letter-spacing: 1px; font-variant-numeric: tabular-nums; }
+  .clock-date { font-size: 16px; margin-top: 6px; }
+  .greeting { margin-top: 18px; font-size: 15px; }
+
+  /* 할 일 */
+  .todo-form { display: flex; gap: 6px; margin-bottom: 10px; }
+  .todo-form input {
+    flex: 1; padding: 8px 10px; border: 1px solid rgba(0,0,0,.15);
+    border-radius: 6px; background: rgba(255,255,255,.7); font-size: 14px;
+  }
+  .todo-form button {
+    border: 0; border-radius: 6px; padding: 0 12px; background: #34a853; color: #fff; cursor: pointer;
+  }
+  ul.todos { list-style: none; margin: 0; padding: 0; max-height: 170px; overflow-y: auto; }
+  ul.todos li {
+    display: flex; align-items: center; gap: 8px; padding: 6px 2px;
+    border-bottom: 1px dashed rgba(0,0,0,.12); font-size: 14px;
+  }
+  ul.todos li.done span { text-decoration: line-through; color: var(--muted); }
+  ul.todos li span { flex: 1; word-break: break-all; }
+  ul.todos li button { border: 0; background: none; cursor: pointer; color: var(--muted); font-size: 16px; }
+
+  /* 날씨 */
+  .weather-main { display: flex; align-items: center; gap: 16px; }
+  .weather-icon { font-size: 56px; line-height: 1; }
+  .weather-temp { font-size: 44px; font-weight: 700; }
+  .weather-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 16px; }
+  .weather-grid div { background: rgba(255,255,255,.55); border-radius: 6px; padding: 8px; text-align: center; font-size: 13px; }
+  .weather-grid b { display: block; font-size: 15px; margin-top: 2px; }
+
+  /* 뉴스 */
+  ol.news { margin: 0; padding-left: 20px; }
+  ol.news li { margin-bottom: 8px; font-size: 14px; line-height: 1.4; }
+  ol.news a { color: var(--ink); text-decoration: none; }
+  ol.news a:hover { color: var(--blue); text-decoration: underline; }
+
+  footer { text-align: center; padding-bottom: 32px; }
+</style>
+</head>
+<body>
+<!-- 1주차 실습: AI 어시스턴트(클로드 아티팩트)로 만든 '나만의 시작 홈페이지'
+     프롬프트 흐름: 시작 요청 → 스타일/시계/검색바/기술뉴스 추가 → 구글 스타일 → 할 일 목록 → 2열 메모지 디자인 -->
+<header>
+  <h1 class="logo" aria-label="My Start"><span>M</span><span>y</span><span>Sta</span><span>rt</span></h1>
+  <form class="search" id="searchForm" role="search">
+    <input id="searchInput" type="search" placeholder="Google 검색 또는 URL 입력" autocomplete="off" aria-label="검색어">
+    <button type="submit">검색</button>
+  </form>
+</header>
+
+<main>
+  <!-- 현재 시간 -->
+  <section class="note" id="clock-widget">
+    <h2>🕒 현재 시간</h2>
+    <div class="clock-time" id="clockTime">--:--:--</div>
+    <div class="clock-date" id="clockDate"></div>
+    <div class="greeting" id="greeting"></div>
+  </section>
+
+  <!-- 오늘의 할 일 -->
+  <section class="note" id="todo-widget">
+    <h2>✅ 오늘의 할 일 <span class="muted" id="todoCount"></span></h2>
+    <form class="todo-form" id="todoForm">
+      <input id="todoInput" type="text" placeholder="할 일을 입력하세요" maxlength="80" aria-label="할 일">
+      <button type="submit">추가</button>
+    </form>
+    <ul class="todos" id="todoList"></ul>
+  </section>
+
+  <!-- 오늘의 날씨 -->
+  <section class="note" id="weather-widget">
+    <h2>🌤️ 오늘의 날씨 <span class="muted">서울</span></h2>
+    <div class="weather-main">
+      <div class="weather-icon" id="wIcon">⏳</div>
+      <div>
+        <div class="weather-temp" id="wTemp">--°</div>
+        <div id="wDesc" class="muted">날씨 정보를 불러오는 중…</div>
+      </div>
+    </div>
+    <div class="weather-grid">
+      <div>최고/최저<b id="wMinMax">-</b></div>
+      <div>습도<b id="wHum">-</b></div>
+      <div>바람<b id="wWind">-</b></div>
+    </div>
+  </section>
+
+  <!-- 최신 기술 뉴스 -->
+  <section class="note" id="news-widget">
+    <h2>📰 최신 기술 뉴스 <span class="muted">Hacker News</span></h2>
+    <ol class="news" id="newsList"><li class="muted">뉴스를 불러오는 중…</li></ol>
+  </section>
+</main>
+
+<footer class="muted">인공지능활용실습 1주차 · 클로드 아티팩트로 만든 시작 페이지</footer>
+
+<script>
+// ---------- 검색 ----------
+document.getElementById('searchForm').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const q = document.getElementById('searchInput').value.trim();
+  if (!q) return;
+  const isUrl = /^(https?:\/\/)?[\w-]+(\.[\w-]+)+(\/\S*)?$/.test(q) && !q.includes(' ');
+  const url = isUrl
+    ? (q.startsWith('http') ? q : 'https://' + q)
+    : 'https://www.google.com/search?q=' + encodeURIComponent(q);
+  window.open(url, '_blank', 'noopener');
+});
+
+// ---------- 시계 ----------
+const DAYS = ['일', '월', '화', '수', '목', '금', '토'];
+function tick() {
+  const now = new Date();
+  const pad = (n) => String(n).padStart(2, '0');
+  document.getElementById('clockTime').textContent =
+    `${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
+  document.getElementById('clockDate').textContent =
+    `${now.getFullYear()}년 ${now.getMonth() + 1}월 ${now.getDate()}일 (${DAYS[now.getDay()]})`;
+  const h = now.getHours();
+  const greet = h < 6 ? '늦은 밤이에요. 푹 쉬세요 🌙'
+    : h < 12 ? '좋은 아침이에요! ☀️'
+    : h < 18 ? '활기찬 오후 보내세요! 💪'
+    : '오늘 하루도 수고했어요 🌆';
+  document.getElementById('greeting').textContent = greet;
+}
+tick();
+setInterval(tick, 1000);
+
+// ---------- 할 일 (localStorage 저장) ----------
+const TODO_KEY = 'startpage.todos';
+let todos = [];
+try { todos = JSON.parse(localStorage.getItem(TODO_KEY)) || []; } catch (e) { todos = []; }
+function saveTodos() {
+  try { localStorage.setItem(TODO_KEY, JSON.stringify(todos)); } catch (e) { /* 저장 불가 환경 */ }
+}
+function renderTodos() {
+  const list = document.getElementById('todoList');
+  list.innerHTML = '';
+  if (todos.length === 0) {
+    list.innerHTML = '<li class="muted">오늘 할 일을 추가해 보세요.</li>';
+  }
+  todos.forEach((t, i) => {
+    const li = document.createElement('li');
+    if (t.done) li.classList.add('done');
+    const cb = document.createElement('input');
+    cb.type = 'checkbox';
+    cb.checked = t.done;
+    cb.addEventListener('change', () => { todos[i].done = cb.checked; saveTodos(); renderTodos(); });
+    const span = document.createElement('span');
+    span.textContent = t.text;
+    const del = document.createElement('button');
+    del.textContent = '×';
+    del.title = '삭제';
+    del.addEventListener('click', () => { todos.splice(i, 1); saveTodos(); renderTodos(); });
+    li.append(cb, span, del);
+    list.appendChild(li);
+  });
+  const left = todos.filter((t) => !t.done).length;
+  document.getElementById('todoCount').textContent = todos.length ? `(${left}/${todos.length} 남음)` : '';
+}
+document.getElementById('todoForm').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const input = document.getElementById('todoInput');
+  const text = input.value.trim();
+  if (!text) return;
+  todos.push({ text, done: false });
+  input.value = '';
+  saveTodos();
+  renderTodos();
+});
+renderTodos();
+
+// ---------- 날씨 (Open-Meteo, API 키 불필요) ----------
+const WMO = {
+  0: ['☀️', '맑음'], 1: ['🌤️', '대체로 맑음'], 2: ['⛅', '구름 조금'], 3: ['☁️', '흐림'],
+  45: ['🌫️', '안개'], 48: ['🌫️', '짙은 안개'],
+  51: ['🌦️', '약한 이슬비'], 53: ['🌦️', '이슬비'], 55: ['🌧️', '강한 이슬비'],
+  61: ['🌧️', '약한 비'], 63: ['🌧️', '비'], 65: ['🌧️', '강한 비'],
+  71: ['🌨️', '약한 눈'], 73: ['🌨️', '눈'], 75: ['❄️', '많은 눈'],
+  80: ['🌦️', '소나기'], 81: ['🌧️', '강한 소나기'], 82: ['⛈️', '폭우'],
+  95: ['⛈️', '뇌우'], 96: ['⛈️', '우박 동반 뇌우'], 99: ['⛈️', '강한 우박 뇌우'],
+};
+async function loadWeather() {
+  const url = 'https://api.open-meteo.com/v1/forecast?latitude=37.5665&longitude=126.978'
+    + '&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m'
+    + '&daily=temperature_2m_max,temperature_2m_min&timezone=Asia%2FSeoul&forecast_days=1';
+  try {
+    const res = await fetch(url);
+    if (!res.ok) throw new Error(res.status);
+    const d = await res.json();
+    const [icon, desc] = WMO[d.current.weather_code] || ['🌡️', '정보 없음'];
+    document.getElementById('wIcon').textContent = icon;
+    document.getElementById('wTemp').textContent = Math.round(d.current.temperature_2m) + '°';
+    document.getElementById('wDesc').textContent = desc;
+    document.getElementById('wMinMax').textContent =
+      `${Math.round(d.daily.temperature_2m_max[0])}° / ${Math.round(d.daily.temperature_2m_min[0])}°`;
+    document.getElementById('wHum').textContent = d.current.relative_humidity_2m + '%';
+    document.getElementById('wWind').textContent = d.current.wind_speed_10m + ' km/h';
+  } catch (err) {
+    document.getElementById('wIcon').textContent = '⚠️';
+    document.getElementById('wDesc').textContent = '날씨 정보를 불러오지 못했습니다. (네트워크 확인)';
+  }
+}
+loadWeather();
+
+// ---------- 기술 뉴스 (Hacker News 공개 API) ----------
+async function loadNews() {
+  const list = document.getElementById('newsList');
+  try {
+    const ids = await (await fetch('https://hacker-news.firebaseio.com/v0/topstories.json')).json();
+    const items = await Promise.all(ids.slice(0, 6).map((id) =>
+      fetch(`https://hacker-news.firebaseio.com/v0/item/${id}.json`).then((r) => r.json())));
+    list.innerHTML = '';
+    items.filter(Boolean).forEach((it) => {
+      const li = document.createElement('li');
+      const a = document.createElement('a');
+      a.href = it.url || `https://news.ycombinator.com/item?id=${it.id}`;
+      a.target = '_blank';
+      a.rel = 'noopener';
+      a.textContent = it.title;
+      const meta = document.createElement('div');
+      meta.className = 'muted';
+      meta.textContent = `▲ ${it.score} · 댓글 ${it.descendants || 0}`;
+      li.append(a, meta);
+      list.appendChild(li);
+    });
+  } catch (err) {
+    list.innerHTML = '<li class="muted">뉴스를 불러오지 못했습니다. (네트워크 확인)</li>';
+  }
+}
+loadNews();
+</script>
+</body>
+</html>
