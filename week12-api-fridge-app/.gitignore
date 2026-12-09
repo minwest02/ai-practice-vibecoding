@@ -1,0 +1,13 @@
+# 비밀 값 — 절대 커밋하지 않기
+.env
+.env.*
+!.env.example
+
+# 파이썬
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+data/users.json
+uploads/
