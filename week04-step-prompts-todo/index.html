@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>할 일 관리</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+  <!-- 헤더: 제목, 날짜, 오늘의 격언, 다크 모드 -->
+  <header class="app-header">
+    <div>
+      <h1>📝 할 일 관리</h1>
+      <p class="today" id="today"></p>
+    </div>
+    <button class="icon-btn" id="themeToggle" title="다크 모드 (D)" aria-label="다크 모드 전환">🌙</button>
+  </header>
+  <blockquote class="quote" id="quote"></blockquote>
+
+  <!-- 3단계: 진행률 대시보드 -->
+  <section class="dashboard" aria-label="진행률">
+    <div class="overall">
+      <div class="ring" id="overallRing"><span id="overallPct">0%</span></div>
+      <div>
+        <strong>전체 진행률</strong>
+        <p class="muted" id="overallText">할 일이 없습니다</p>
+      </div>
+    </div>
+    <div class="mini-list" id="miniProgress"></div>
+  </section>
+
+  <!-- 1단계: 할 일 입력 -->
+  <form class="add-form" id="addForm">
+    <input id="todoInput" type="text" placeholder="새로운 할 일을 입력하세요..." maxlength="100" autocomplete="off" aria-label="새로운 할 일">
+    <select id="categorySelect" aria-label="카테고리">
+      <option value="work">💼 업무</option>
+      <option value="personal">🏠 개인</option>
+      <option value="study">📚 공부</option>
+    </select>
+    <button type="submit" class="primary">추가</button>
+  </form>
+
+  <!-- 2단계: 카테고리 탭 / 검색 / 5단계: 정렬 -->
+  <nav class="tabs" id="categoryTabs" aria-label="카테고리 필터"></nav>
+  <div class="toolbar">
+    <input id="searchInput" type="search" placeholder="할 일 검색… (/)" aria-label="할 일 검색">
+    <select id="statusFilter" aria-label="상태 필터">
+      <option value="all">모든 상태</option>
+      <option value="active">진행 중</option>
+      <option value="done">완료</option>
+    </select>
+    <select id="sortSelect" aria-label="정렬">
+      <option value="newest">최신순</option>
+      <option value="oldest">오래된순</option>
+      <option value="name">이름순</option>
+      <option value="category">카테고리순</option>
+      <option value="activeFirst">미완료 먼저</option>
+    </select>
+  </div>
+
+  <ul class="todo-list" id="todoList"></ul>
+  <p class="empty muted" id="emptyMessage" hidden>표시할 할 일이 없습니다.</p>
+
+  <!-- 4·5단계: 일괄 삭제, 내보내기/가져오기 -->
+  <footer class="app-footer">
+    <button type="button" id="clearDone">완료된 항목 삭제</button>
+    <div class="spacer"></div>
+    <button type="button" id="exportBtn">내보내기</button>
+    <button type="button" id="importBtn">가져오기</button>
+    <input type="file" id="importFile" accept="application/json,.json" hidden>
+  </footer>
+  <p class="shortcuts muted">단축키 · <kbd>N</kbd> 새 할 일 · <kbd>/</kbd> 검색 · <kbd>D</kbd> 다크 모드 · <kbd>Esc</kbd> 취소 · 항목 <b>더블 클릭</b>으로 수정</p>
+</div>
+
+<!-- 확인 창 -->
+<div class="modal-backdrop" id="modal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalMessage">
+    <p id="modalMessage"></p>
+    <div class="modal-actions">
+      <button type="button" id="modalCancel">취소</button>
+      <button type="button" id="modalOk" class="primary">확인</button>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
