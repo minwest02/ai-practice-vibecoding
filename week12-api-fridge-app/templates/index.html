@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="card">
+  <h2>1. 냉장고 사진 올리기</h2>
+  <form action="{{ url_for('recognize') }}" method="post" enctype="multipart/form-data" class="row">
+    <input type="file" name="image" accept=".jpg,.jpeg,.png,.webp">
+    <button type="submit">재료 인식 시작</button>
+  </form>
+  {% if image %}
+  <div class="split">
+    <img src="{{ url_for('uploaded', name=image) }}" alt="업로드한 냉장고 사진">
+    <ul class="chips">{% for i in ingredients %}<li>{{ i.name }}{% if i.amount %} <small>{{ i.amount }}</small>{% endif %}</li>{% endfor %}</ul>
+  </div>
+  {% endif %}
+</section>
+
+<section class="card">
+  <h2>2. 재료 확인하고 레시피 만들기</h2>
+  <form action="{{ url_for('recipes') }}" method="post">
+    <label>재료 (쉼표로 구분 — 고치거나 추가할 수 있어요)
+      <textarea name="ingredients" rows="2">{{ ingredients|map(attribute='name')|join(', ') }}</textarea>
+    </label>
+    <div class="row">
+      <label>요리 종류 <select name="cuisine">{% for c in cuisines %}<option {% if opts.cuisine == c %}selected{% endif %}>{{ c }}</option>{% endfor %}</select></label>
+      <label>난이도 <select name="difficulty">{% for d in difficulties %}<option {% if opts.difficulty == d %}selected{% endif %}>{{ d }}</option>{% endfor %}</select></label>
+      <label>개수 <select name="count">{% for n in [1,2,3] %}<option {% if opts.count == n %}selected{% endif %}>{{ n }}</option>{% endfor %}</select></label>
+      <button type="submit">레시피 생성</button>
+    </div>
+  </form>
+</section>
+
+{% if recipes %}
+<section id="recipes">
+  {% for r in recipes %}
+  <article class="card recipe">
+    <h3>{{ r.title }}</h3>
+    <p class="meta">⏱ {{ r.time_minutes }}분 · {{ r.difficulty }}</p>
+    <h4>재료</h4>
+    <ul>{% for x in r.ingredients %}<li>{{ x }}</li>{% endfor %}</ul>
+    {% if r.missing %}<p class="missing">없는 재료: {{ r.missing|join(', ') }}</p>{% endif %}
+    <h4>조리 순서</h4>
+    <ol>{% for s in r.steps %}<li>{{ s }}</li>{% endfor %}</ol>
+    <form action="{{ url_for('save', idx=loop.index0) }}" method="post"><button type="submit">저장</button></form>
+  </article>
+  {% endfor %}
+</section>
+{% endif %}
+{% endblock %}

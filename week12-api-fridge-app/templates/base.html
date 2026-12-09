@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>냉장고를 부탁해</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="{{ url_for('index') }}">🧊 냉장고를 부탁해</a>
+  <nav>
+    <a href="{{ url_for('index') }}">레시피 만들기</a>
+    {% if me %}
+      <a href="{{ url_for('my_recipes') }}">나의 레시피</a>
+      <a href="{{ url_for('dashboard') }}">대시보드</a>
+      <span class="who">{{ nickname }}님</span>
+      <a href="{{ url_for('logout') }}">로그아웃</a>
+    {% else %}
+      <a href="{{ url_for('login') }}">로그인</a>
+    {% endif %}
+  </nav>
+</header>
+{% if demo %}<div class="demo-banner">데모 모드 — API 키가 없어 샘플 결과를 보여 줍니다. <code>.env</code>에 OPENROUTER_API_KEY를 넣으면 실제 AI가 분석합니다.</div>{% endif %}
+<main>
+  {% for m in get_flashed_messages() %}<p class="flash">{{ m }}</p>{% endfor %}
+  {% block content %}{% endblock %}
+</main>
+</body>
+</html>

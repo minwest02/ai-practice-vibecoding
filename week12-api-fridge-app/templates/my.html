@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>나의 레시피 ({{ recipes|length }})</h2>
+{% for r in recipes %}
+<article class="card recipe">
+  <h3>{{ r.title }}</h3>
+  <p class="meta">⏱ {{ r.time_minutes }}분 · {{ r.difficulty }} · 저장 {{ r.saved }}</p>
+  <ul>{% for x in r.ingredients %}<li>{{ x }}</li>{% endfor %}</ul>
+  <ol>{% for s in r.steps %}<li>{{ s }}</li>{% endfor %}</ol>
+  <form action="{{ url_for('delete', rid=r.id) }}" method="post"><button type="submit" class="secondary">삭제</button></form>
+</article>
+{% else %}
+<p class="card">아직 저장한 레시피가 없습니다.</p>
+{% endfor %}
+{% endblock %}
