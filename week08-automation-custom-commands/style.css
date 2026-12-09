@@ -1,0 +1,150 @@
+:root {
+  --bg: #0f172a;
+  --card: #ffffff;
+  --ink: #1e293b;
+  --muted: #64748b;
+  --line: #e2e8f0;
+  --primary: #6366f1;
+  --correct: #16a34a;
+  --wrong: #dc2626;
+  --c-history: #b45309;
+  --c-science: #0284c7;
+  --c-geo: #059669;
+  --c-art: #c026d3;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 24px;
+  background: radial-gradient(circle at top, #312e81, var(--bg) 60%);
+  font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+  color: var(--ink);
+}
+button { font: inherit; cursor: pointer; }
+.card {
+  width: min(640px, 100%); background: var(--card); border-radius: 24px; padding: 32px;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, .35);
+}
+.screen[hidden] { display: none; }
+h1 { margin: 0 0 8px; font-size: 30px; }
+.muted { color: var(--muted); }
+.primary-btn {
+  width: 100%; border: 0; border-radius: 14px; padding: 16px; font-size: 17px; font-weight: 700;
+  background: var(--primary); color: #fff; margin-top: 20px;
+}
+.primary-btn:hover { filter: brightness(1.08); }
+
+/* 시작 화면 */
+.categories { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 24px 0 8px; }
+.cat {
+  border-radius: 14px; padding: 16px; color: #fff; font-weight: 700;
+  display: flex; align-items: center; gap: 10px;
+}
+.cat small { display: block; font-weight: 400; opacity: .85; font-size: 12px; }
+.cat-한국사 { background: var(--c-history); }
+.cat-과학 { background: var(--c-science); }
+.cat-지리 { background: var(--c-geo); }
+.cat-예술과-문화 { background: var(--c-art); }
+.rules { font-size: 14px; line-height: 1.7; padding-left: 18px; margin: 16px 0 0; color: var(--muted); }
+
+/* 문제 화면 */
+.quiz-top { display: flex; justify-content: space-between; align-items: center; font-size: 14px; }
+.tag { padding: 4px 10px; border-radius: 99px; color: #fff; font-size: 13px; font-weight: 700; }
+.tag.한국사 { background: var(--c-history); }
+.tag.과학 { background: var(--c-science); }
+.tag.지리 { background: var(--c-geo); }
+.tag.예술과-문화 { background: var(--c-art); }
+.progress { height: 6px; background: var(--line); border-radius: 99px; margin: 14px 0 22px; overflow: hidden; }
+.progress div { height: 100%; background: var(--primary); width: 0; transition: width .3s; }
+.question { font-size: 21px; font-weight: 700; line-height: 1.45; margin: 0; }
+.basis { display: inline-block; margin-top: 8px; font-size: 13px; color: var(--primary); background: #eef2ff; padding: 3px 10px; border-radius: 8px; }
+.options { display: grid; gap: 10px; margin-top: 20px; }
+.option {
+  text-align: left; border: 2px solid var(--line); background: #fff; border-radius: 14px;
+  padding: 14px 16px; font-size: 16px; display: flex; gap: 12px; align-items: center; transition: .15s;
+}
+.option:hover:not(:disabled) { border-color: var(--primary); background: #f5f5ff; }
+.option .num {
+  width: 28px; height: 28px; border-radius: 50%; background: var(--line); display: grid; place-items: center;
+  font-weight: 700; font-size: 14px; flex: none;
+}
+.option.correct { border-color: var(--correct); background: #f0fdf4; }
+.option.correct .num { background: var(--correct); color: #fff; }
+.option.wrong { border-color: var(--wrong); background: #fef2f2; }
+.option.wrong .num { background: var(--wrong); color: #fff; }
+.option:disabled { cursor: default; }
+.feedback { margin-top: 18px; border-radius: 14px; padding: 14px 16px; line-height: 1.6; font-size: 15px; }
+.feedback[hidden] { display: none; }
+.feedback.correct { background: #f0fdf4; border: 1px solid #bbf7d0; }
+.feedback.wrong { background: #fef2f2; border: 1px solid #fecaca; }
+.feedback strong { display: block; font-size: 17px; margin-bottom: 4px; }
+
+/* 결과 화면 */
+.score-big { font-size: 64px; font-weight: 800; text-align: center; margin: 16px 0 0; color: var(--primary); }
+.score-msg { text-align: center; margin: 4px 0 20px; }
+.breakdown { display: grid; gap: 8px; }
+.breakdown .row { display: grid; grid-template-columns: 90px 1fr 50px; gap: 10px; align-items: center; font-size: 14px; }
+.breakdown .bar { height: 10px; background: var(--line); border-radius: 99px; overflow: hidden; }
+.breakdown .bar div { height: 100%; background: var(--primary); }
+.review { margin-top: 20px; font-size: 14px; }
+.review li { margin-bottom: 6px; }
+@media (max-width: 520px) { .card { padding: 22px; } .categories { grid-template-columns: 1fr; } }
+.review-title { margin: 22px 0 6px; font-size: 15px; }
+.review-title[hidden] { display: none; }
+.basis[hidden] { display: none; }
+
+/* ───────── 8주차: 2단계 게임 확장 ───────── */
+.modes { display: grid; gap: 10px; margin: 22px 0 4px; }
+.mode {
+  display: flex; gap: 14px; align-items: center; text-align: left; padding: 14px 16px;
+  border: 2px solid var(--line); border-radius: 14px; background: #fff;
+}
+.mode small { display: block; color: var(--muted); font-size: 13px; margin-top: 2px; }
+.mode-icon { font-size: 26px; }
+.mode.active { border-color: var(--primary); background: #f5f5ff; }
+.link-btn { width: 100%; margin-top: 10px; border: 0; background: none; color: var(--primary); padding: 8px; }
+.score-pill { background: #eef2ff; padding: 4px 12px; border-radius: 99px; }
+.status-row { display: flex; gap: 10px; align-items: center; margin-top: 12px; font-size: 13px; flex-wrap: wrap; }
+.difficulty { padding: 2px 8px; border-radius: 6px; background: var(--line); font-weight: 700; }
+.difficulty.고급 { background: #fee2e2; color: #b91c1c; }
+.difficulty.중급 { background: #fef3c7; color: #b45309; }
+.difficulty.초급 { background: #dcfce7; color: #15803d; }
+.streak { color: #ea580c; font-weight: 700; }
+.lives { margin-left: auto; letter-spacing: 2px; }
+.lives[hidden], .timer[hidden], .timebar[hidden] { display: none; }
+.timer { margin-left: auto; font-weight: 700; }
+.timer.urgent { color: var(--wrong); }
+.timebar { height: 6px; background: var(--line); border-radius: 99px; margin: -14px 0 20px; overflow: hidden; }
+.timebar div { height: 100%; background: #f59e0b; width: 100%; }
+.hint-btn {
+  margin-top: 14px; border: 1px dashed #f59e0b; background: #fffbeb; color: #b45309;
+  border-radius: 12px; padding: 10px 14px; font-size: 14px;
+}
+.hint-btn:disabled { opacity: .45; cursor: default; }
+.hint-box { margin-top: 14px; background: #fffbeb; border-radius: 12px; padding: 12px 14px; font-size: 14px; }
+.hint-box[hidden] { display: none; }
+.points { display: inline-block; margin-top: 6px; font-weight: 700; color: var(--primary); }
+.mode-label { font-size: 15px; font-weight: 400; }
+.stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 18px; }
+.stats-grid div { background: #f8fafc; border-radius: 12px; padding: 12px; text-align: center; }
+.stats-grid b { display: block; font-size: 22px; }
+.stats-grid span { font-size: 12px; color: var(--muted); }
+.save-form { display: flex; gap: 8px; margin-top: 20px; }
+.save-form input { flex: 1; min-width: 0; padding: 12px; border: 1px solid var(--line); border-radius: 10px; font: inherit; }
+.save-form button { border: 0; border-radius: 10px; padding: 0 16px; background: var(--ink); color: #fff; }
+.save-form[hidden] { display: none; }
+.rank-tabs { display: flex; gap: 6px; margin: 16px 0; }
+.rank-tabs button { flex: 1; border: 1px solid var(--line); background: #fff; border-radius: 10px; padding: 8px; }
+.rank-tabs button.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+.ranking { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; counter-reset: rank; }
+.ranking li {
+  counter-increment: rank; display: grid; grid-template-columns: 36px 1fr auto auto; gap: 10px; align-items: center;
+  background: #f8fafc; border-radius: 10px; padding: 10px 12px; font-size: 14px;
+}
+.ranking li::before { content: counter(rank); font-weight: 800; color: var(--muted); text-align: center; }
+.ranking li:nth-child(1)::before { content: "🥇"; }
+.ranking li:nth-child(2)::before { content: "🥈"; }
+.ranking li:nth-child(3)::before { content: "🥉"; }
+.ranking li.me { outline: 2px solid var(--primary); }
+.ranking .date { color: var(--muted); font-size: 12px; }
+.empty-rank { text-align: center; }
+.empty-rank[hidden] { display: none; }

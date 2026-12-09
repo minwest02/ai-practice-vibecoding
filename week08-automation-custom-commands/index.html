@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>상식 퀴즈 게임 — 확장판</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="card">
+  <!-- 시작 화면: 모드 선택 -->
+  <section class="screen" id="startScreen">
+    <h1>🧠 상식 퀴즈</h1>
+    <p class="muted">한국사 · 과학 · 지리 · 예술과 문화 — 게임 모드를 골라 주세요.</p>
+    <div class="modes" id="modeList">
+      <button type="button" class="mode active" data-mode="normal">
+        <span class="mode-icon">🎯</span>
+        <span><b>일반 모드</b><small>분야별 3문제씩 12문제. 차분하게 풀어요.</small></span>
+      </button>
+      <button type="button" class="mode" data-mode="speed">
+        <span class="mode-icon">⚡</span>
+        <span><b>스피드 퀴즈</b><small>문제당 15초! 빨리 맞힐수록 보너스 점수.</small></span>
+      </button>
+      <button type="button" class="mode" data-mode="survival">
+        <span class="mode-icon">❤️</span>
+        <span><b>서바이벌</b><small>목숨 3개. 모든 분야가 섞여 나오고, 3번 틀리면 끝.</small></span>
+      </button>
+    </div>
+    <ul class="rules">
+      <li>점수: 초급 10점 · 중급 20점 · 고급 30점</li>
+      <li>3문제 연속 정답부터 연속 보너스 +5점씩 (최대 +20)</li>
+      <li>[힌트 사용]을 누르면 힌트를 볼 수 있지만 5점이 차감됩니다</li>
+    </ul>
+    <button class="primary-btn" id="startBtn" type="button">게임 시작</button>
+    <button class="link-btn" id="showRankBtn" type="button">🏆 순위표 보기</button>
+  </section>
+
+  <!-- 문제 화면 -->
+  <section class="screen" id="quizScreen" hidden>
+    <div class="quiz-top">
+      <span class="tag" id="qCategory"></span>
+      <span class="muted" id="qCounter"></span>
+      <span class="score-pill"><b id="qScore">0</b>점</span>
+    </div>
+    <div class="status-row">
+      <span class="difficulty" id="qDifficulty"></span>
+      <span class="streak" id="qStreak"></span>
+      <span class="lives" id="qLives" hidden></span>
+      <span class="timer" id="qTimer" hidden>⏱ <b id="qTimeLeft">15</b>초</span>
+    </div>
+    <div class="progress"><div id="qProgress"></div></div>
+    <div class="timebar" id="qTimebar" hidden><div id="qTimebarFill"></div></div>
+    <p class="question" id="qText"></p>
+    <span class="basis" id="qBasis" hidden></span>
+    <div class="options" id="qOptions"></div>
+    <div class="hint-box" id="qHintBox" hidden></div>
+    <button class="hint-btn" id="hintBtn" type="button">💡 힌트 사용 (-5점)</button>
+    <div class="feedback" id="qFeedback" hidden></div>
+    <button class="primary-btn" id="nextBtn" type="button" hidden>다음 문제</button>
+  </section>
+
+  <!-- 결과 화면 -->
+  <section class="screen" id="resultScreen" hidden>
+    <h1>🏁 결과 <span class="muted mode-label" id="rMode"></span></h1>
+    <p class="score-big" id="rScore"></p>
+    <p class="score-msg muted" id="rMessage"></p>
+    <div class="stats-grid">
+      <div><b id="rCorrect"></b><span>맞힌 문제</span></div>
+      <div><b id="rBestStreak"></b><span>최고 연속 정답</span></div>
+      <div><b id="rHints"></b><span>사용한 힌트</span></div>
+    </div>
+    <div class="breakdown" id="rBreakdown"></div>
+    <form class="save-form" id="saveForm">
+      <input id="nickname" type="text" maxlength="12" placeholder="닉네임 (최대 12자)" aria-label="닉네임" required>
+      <button type="submit">순위 등록</button>
+    </form>
+    <h3 class="review-title" id="rReviewTitle" hidden>틀린 문제 다시 보기</h3>
+    <ol class="review" id="rReview"></ol>
+    <button class="primary-btn" id="restartBtn" type="button">처음으로</button>
+  </section>
+
+  <!-- 순위표 -->
+  <section class="screen" id="rankScreen" hidden>
+    <h1>🏆 순위표</h1>
+    <div class="rank-tabs" id="rankTabs">
+      <button type="button" data-mode="normal" class="active">일반</button>
+      <button type="button" data-mode="speed">스피드</button>
+      <button type="button" data-mode="survival">서바이벌</button>
+    </div>
+    <ol class="ranking" id="rankList"></ol>
+    <p class="muted empty-rank" id="rankEmpty" hidden>아직 기록이 없습니다. 첫 번째 주인공이 되어 보세요!</p>
+    <button class="primary-btn" id="rankBackBtn" type="button">처음으로</button>
+  </section>
+</main>
+
+<script src="questions.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
